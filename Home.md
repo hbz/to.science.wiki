@@ -2,13 +2,13 @@
 
 *Version 0.7.0*
 
-"About":https://github.com/edoweb/regal/wiki/about
+[About](https://github.com/hbz/to.science/wiki/about)
 
-"Build":https://github.com/edoweb/regal/wiki/build
+[Build](https://github.com/hbz/to.science/wiki/build)
 
 ## Installation
 
-* [Backend Installation](https://github.com/hbz/to.science/regal/wiki/Install-regal-api)
+* [Backend Installation](https://github.com/hbz/to.science/wiki/Install-regal-api)
 * [Frontend Installation](https://github.com/hbz/to.science/wiki/Frontend-Installation)
 * [Apache Configuration](https://github.com/hbz/to.science/wiki/Apache-Configuration)
 * [OAI-PMH Installation](https://github.com/hbz/to.science/wiki/PROAI-Installation)
