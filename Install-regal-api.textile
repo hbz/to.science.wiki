@@ -109,19 +109,17 @@ bc.. curl -i -uedoweb-admin:admin -XPUT http://localhost:9000/resource/test:1234
 
 h1. Update from source
 
-h2. Update to newest release 
+h2. Update auf Produktion
 
-bc.. cd ~/local/opt/regal/regal-api
+bc..  cd /opt/regal/regal-api
 git pull
 git checkout master
-cd ~/local/opt/regal/regal-install
+cd /opt/regal/regal-install
 git pull
 git checkout master
-# eventually copy the variables.conf.tmpl and edit like described earlier
-./configure.sh
 ./install-regal-api.sh
-./copy-config.sh
-./restart-all.sh
+# Java-Version zurück spielen
+# Folge den Anweisungen auf dem Bildschirm
 
 h1. Install OAI-PMH and regal-sync
 
