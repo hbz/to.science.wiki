@@ -46,7 +46,7 @@ Check, if cdnparse has been installed and is located at the right place:
 bc.. type cdnparse
 cdnparse is /opt/toscience/python3/bin/cdnparse
 
-p. Create local pathes for wpull Crawler downloads:
+p. Create local pathes for wpull Crawler downloaded archives:
 
 bc.. mkdir /opt/toscience/wpull-data-crawldir
 mkdir /opt/toscience/wpull-data
