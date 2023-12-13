@@ -8,7 +8,7 @@
 
 ## Installation
 
-* [Backend Installation](https://github.com/hbz/to.science/wiki/Install-regal-api)
+* [Backend Installation](https://github.com/hbz/to.science/wiki/Backend-Installation)
 * [Frontend Installation](https://github.com/hbz/to.science/wiki/Frontend-Installation)
 * [Apache Configuration](https://github.com/hbz/to.science/wiki/Apache-Configuration)
 * [OAI-PMH Installation](https://github.com/hbz/to.science/wiki/PROAI-Installation)
