@@ -1,4 +1,4 @@
-h1. Install cronjobs and scripts
+# h1. Install cronjobs and scripts
 
 h2. Install scripts for to.science
 
