@@ -4,9 +4,13 @@ h2. Install wpull Webcrawler
 
 p. Install virtual Python3 including the hbz extension cdnparse
 
-bc.. *under Ubuntu:* sudo apt install python-virtualenv
+*under Ubuntu:*
 
-bc.. *under SLES:* zypper install python3-virtualenv
+bc..  sudo apt install python-virtualenv
+
+*under SLES:*
+
+bc..  zypper install python3-virtualenv
 
 Create a new virtual python under /opt/toscience/python3
 
