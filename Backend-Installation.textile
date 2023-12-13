@@ -108,6 +108,7 @@ h1. Install additional components of to.science
 "Install cronjobs":https://github.com/hbz/to.science/wiki/Install-cronjobs
 "Frontend Installation":https://github.com/hbz/to.science/wiki/Frontend-Installation
 "OAI-PMH Installation":https://github.com/hbz/to.science/wiki/PROAI-Installation
+"Web Crawler Installation":https://github.com/hbz/to.science/wiki/Webcrawler-Installation
 "Syncer Installation":https://github.com/hbz/to.science/wiki/Extension-Installation
 
 
