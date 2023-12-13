@@ -1,52 +1,26 @@
 h2. Required
 
-"See complete install protocol for ubuntu server 20.04":https://github.com/edoweb/regal/wiki/Ubuntu-Server-20.04-Preparations
-"See complete install protocol for ubuntu server 18.04":https://github.com/edoweb/regal/wiki/Ubuntu-Server-18.04-Preparations
+"See complete install protocol for ubuntu server 20.04 [Deprecated]":https://github.com/edoweb/regal/wiki/Ubuntu-Server-20.04-Preparations
+"See complete install protocol for ubuntu server 18.04 [Deprecated]":https://github.com/edoweb/regal/wiki/Ubuntu-Server-18.04-Preparations
 
 h2. Download
 
 Prepare install dir and download source.
 
-bc.. mkdir -p /opt/toscience
-sudo chown -R toscience /opt/toscience
-cd /opt/toscience
-mkdir toscience-tmp
+bc.. mkdir -p /opt/toscience/git
+sudo chown -R toscience /opt/toscience/git
+cd /opt/toscience/git
 git clone https://github.com/hbz/to.science.install.git 
 cd to.science.install
 cp variables.conf.tmpl variables.conf
 
 h2. Edit 
 
-p. Edit variables.conf as you need e.g. If you stick to the defaults you can leave it as is.
+p. Edit variables.conf as you need. The defaults are for an installation on localhost.
 
-If you intend to install the regal-drupal frontend as well, it is recommended to proceed "here":https://github.com/edoweb/regal/wiki/Apache-Configuration.
+h2. Configure global settings
 
-bc.. ARCHIVE_HOME=/opt/toscience
-SERVER=localhost
-FEDORA_USER=admin
-PASSWORD=admin
-EMAIL=admin@localhost
-TOMCAT_HOME=$ARCHIVE_HOME/fedora/tomcat
-TOMCAT_CONF=$TOMCAT_HOME/conf
-TOMCAT_PORT=8080
-ELASTICSEARCH_CONF=/etc/elasticsearch
-ELASTICSEARCH_PORT=9200
-PLAYPORT=9000
-BACKEND=$SERVER:$PLAYPORT
-FRONTEND=$SERVER
-URNBASE=http://$FRONTEND/resource/
-IP=all
-VERSION=0.6.0
-REGAL_USER=`whoami`
-REGAL_GROUP=`whoami`
-SSL_PUBLIC_CERT_BACKEND=$ARCHIVE_HOME/conf/regal-api-ssl.crt 
-SSL_PRIVATE_KEY_BACKEND=$ARCHIVE_HOME/conf/regal-api-ssl.key
-SSL_PUBLIC_CERT_FRONTEND=$ARCHIVE_HOME/conf/regal-drupal-ssl.crt 
-SSL_PRIVATE_KEY_FRONTEND=$ARCHIVE_HOME/conf/regal-drupal-ssl.key
-
-h2. Configure
-
-p. This will prepare config files of your settings for all components
+p. This will prepare config files of your settings for all components.
 
 bc.. ./configure.sh
 
