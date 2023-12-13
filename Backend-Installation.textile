@@ -47,7 +47,24 @@ p. Copy all config files to the installed components
 
 bc.. ./copy-config.sh
 
-p. This will also copy the application configuration files, application.conf, to the local folders /etc/toscience/api, /etc/toscience/labels and /etc/toscience/forms, respectively.
+p. This will also copy the application configuration files, *application.conf*, to the local folders /etc/toscience/api, /etc/toscience/labels and /etc/toscience/forms, respectively.
+
+p. Edit other files in the local application conf dirs
+
+bc.. /etc/toscience/api
+/etc/toscience/labels
+/etc/toscience/forms
+
+Edit them to your needs. 
+Use templates and default configurations from "to.science.api/conf.tmpl":https://github.com/hbz/to.science.api/tree/master/conf.tmpl . 
+You will need the routes file in api/ from here.
+
+Download resources for your project to local resources directory
+
+bc .. git clone "https://github.com/hbz/<my_project>.resources.git" /etc/toscience/resources
+
+You will need labels.json in here.
+
 
 h2. Restart and apply all changes
 
