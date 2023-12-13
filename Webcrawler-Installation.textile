@@ -39,7 +39,7 @@ bc.. (python3)$ pip3 install -f https://dist.pubsys.hbz-nrw.de hbz.cdntools
 
 p. Include /opt/toscience/bin in your PATH variable or create a softlink to /opt/toscience/bin/cdn in one path that your PATH variable includes.
 
-See documentation of hbz.cdntools on https://github.com/hbz/hbz.cdntools .
+See the documentation of hbz.cdntools on https://github.com/hbz/hbz.cdntools .
 
 Check, if cdnparse has been installed and is located at the right place:
 
