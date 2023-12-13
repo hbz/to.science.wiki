@@ -57,3 +57,12 @@ p. You might want to use an external disk to which /opt/toscience/wpull-data, pu
 
 
 h2. Install heritrix Webcrawler
+
+bc.. cd /opt/toscience/git/to.science.install
+ ./install-heritrix.sh
+ cd /opt/toscience/heritrix
+ ./heritrix-start.sh
+
+p. Enable SSL for heritrix in your webserver configuration.
+
+Point your browser to https://<myserver>:8443/tools/heritrix
