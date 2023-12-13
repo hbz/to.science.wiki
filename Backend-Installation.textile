@@ -87,6 +87,7 @@ bc.. curl -i -uedoweb-admin:admin -XPUT http://localhost:9000/resource/test:1234
 
 
 h1. Install additional components of to.science
+
 "Install cronjobs":https://github.com/hbz/to.science/wiki/Install-cronjobs
 "Frontend Installation":https://github.com/hbz/to.science/wiki/Frontend-Installation
 "OAI-PMH Installation":https://github.com/hbz/to.science/wiki/PROAI-Installation
@@ -95,13 +96,13 @@ h1. Install additional components of to.science
 
 p. "Top":https://github.com/edoweb/regal/wiki/home
 
-h1. Update from source code
+h1. Update from source
 
-h2. Update auf Produktion
+h2. Update your toscience api if the source code has changed
 
 bc..  cd /opt/toscience/git/to.science.api
 git pull
 git checkout master
 . bin/deploy.sh
 . bin/install.sh
-# Folge den Anweisungen auf dem Bildschirm
+# Follow the instructions on screen
