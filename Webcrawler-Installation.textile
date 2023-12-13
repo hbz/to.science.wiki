@@ -1,0 +1,13 @@
+h1. Install Webcrawlers for toscience
+
+h2. Install wpull Webcrawler
+
+p. Install virtual Python3 including the hbz extension cdnparse : 
+
+bc.. $ python3 -m venv /opt/toscience/python3
+$ . /opt/toscience/python3/bin/activate
+$ pip install -f https://dist.pubsys.hbz-nrw.de hbz.cdntools
+
+
+
+h2. Install heritrix Webcrawler
