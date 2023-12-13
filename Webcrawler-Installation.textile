@@ -65,4 +65,4 @@ bc.. cd /opt/toscience/git/to.science.install
 
 p. Enable SSL for heritrix in your webserver configuration.
 
-Point your browser to https://<myserver>:8443/tools/heritrix
+Point your browser to https://&lt;myserver&gt;:8443/tools/heritrix
