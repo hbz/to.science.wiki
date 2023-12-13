@@ -2,12 +2,54 @@ h1. Install Webcrawlers for toscience
 
 h2. Install wpull Webcrawler
 
-p. Install virtual Python3 including the hbz extension cdnparse : 
+p. Install virtual Python3 including the hbz extension cdnparse
+
+bc.. *under Ubuntu:* sudo apt install python-virtualenv
+
+bc.. *under SLES:* zypper install python3-virtualenv
+
+Create a new virtual python under /opt/toscience/python3
 
 bc.. $ python3 -m venv /opt/toscience/python3
-$ . /opt/toscience/python3/bin/activate
-$ pip install -f https://dist.pubsys.hbz-nrw.de hbz.cdntools
 
+Enable the new Python interpreter (the prompt will change)
+
+bc.. $ . /opt/regal/python3/bin/activate
+(python3)$ which python
+/opt/regal/python3/bin/python
+
+h3. Install wpull
+
+bc.. (python3)$ pip3 install wpull
+(python3)$ which wpull
+/opt/toscience/python3/bin/wpull
+
+h3. CDN Parsing
+
+p. Webpages are being pre-parsed to extract information about included files from CDN providers (Content Delivery Network), such as CSS style sheets or included javascript code. 
+ Those file are being downloaded separately from the webpage and are being put in separate webarchives. These webarchives may then be used by many sites which have been crawled by toscience Webcrawlers.
+
+Install hbz cdn tools:
+
+bc.. (python3)$ pip3 install -f https://dist.pubsys.hbz-nrw.de hbz.cdntools
+
+p. Include /opt/toscience/bin in your PATH variable or create a softlink to /opt/toscience/bin/cdn in one path that your PATH variable includes.
+
+See documentation of hbz.cdntools on https://github.com/hbz/hbz.cdntools .
+
+Check, if cdnparse has been installed and is located at the right place:
+
+bc.. type cdnparse
+cdnparse is /opt/toscience/python3/bin/cdnparse
+
+Create local pathes for wpull Crawler downloads:
+
+bc.. mkdir /opt/toscience/wpull-data-crawldir
+mkdir /opt/toscience/wpull-data
+mkdir /opt/toscience/public-data
+mkdir /opt/toscience/cdn-data
+
+You might want to use an external disk to which /opt/toscience/wpull-data, public-data and cdn-data point.
 
 
 h2. Install heritrix Webcrawler
