@@ -61,7 +61,7 @@ You will need the routes file in api/ from here.
 
 p. Download resources for your project to local resources directory
 
-bc .. git clone "https://github.com/hbz/<my_project>.resources.git" /etc/toscience/resources
+bc.. git clone "https://github.com/hbz/<my_project>.resources.git" /etc/toscience/resources
 
 p. You will need labels.json in here.
 
