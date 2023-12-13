@@ -2,7 +2,7 @@
 
 ## Install scripts for to.science
 
-p. The scripts constitute a set of helpful tools about the administration of a to.science installation.
+The scripts constitute a set of helpful tools about the administration of a to.science installation.
   Most of the scripts have been written for the use in cronjobs, such as 
    - backups of database, of the search index
    - re-indexing the search index
@@ -14,11 +14,11 @@ p. The scripts constitute a set of helpful tools about the administration of a t
   Most scripts have been written in Linux bash (Bourne Again Shell) scripting language.
 
   Install the scripts:
-`cd /opt/toscience/
-  git clone "https://github.com/hbz/to.science.scripts.git" bin
-  cd bin
+`cd /opt/toscience/ 
+  git clone "https://github.com/hbz/to.science.scripts.git" bin 
+  cd bin 
   ln -s ../git/to.science.install/variables.conf`
 
-  p. The latter command line adds the link to the global configuration file of to.science. The configuration file is needed by almost all scripts to run.
+  The latter command line adds the link to the global configuration file of to.science. The configuration file is needed by almost all scripts to run.
  
   
