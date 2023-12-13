@@ -3,43 +3,43 @@ h1. Install OAI-PMH
 h3. Create Database
 
 bc.. mysql -u root -p
-CREATE DATABASE oaidnb;
-CREATE USER 'oaidnb'@'localhost' IDENTIFIED BY 'oaidnbpwd';
-SET PASSWORD FOR 'oaidnb'@'localhost' = PASSWORD('oaidnbpwd');
-GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,DROP ON oaidnb.* TO 'oaidnb'@'localhost';
+CREATE DATABASE oaipmh;
+CREATE USER 'oaipmh'@'localhost' IDENTIFIED BY 'oaipmhpwd';
+SET PASSWORD FOR 'oaipmh'@'localhost' = PASSWORD('oaipmhpwd');
+GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,DROP ON oaipmh.* TO 'oaipmh'@'localhost';
 
 h3. Download Proai
 
-bc.. cd /opt/toscience/
-git clone https://github.com/hbz/to.science.proai.git oaidnb
-git clone https://github.com/hbz/to.science.oaiprovider.git oaiprovider
-cd /opt/toscience/oaidnb/proai
+bc.. cd /opt/toscience/git
+git clone https://github.com/hbz/to.science.proai.git 
+git clone https://github.com/hbz/to.science.oaiprovider.git 
+cd /opt/toscience/git/to.science.proai/
 git checkout dates
-cd /opt/toscience/oaidnb/oaiprovider
+cd /opt/toscience/git/to.science.oaiprovider/
 git checkout dates
 
 
 h3. Configure
 
 bc.. editor /opt/toscience/conf/proai.properties
-cp /opt/toscience/conf/proai.properties /opt/toscience/oaidnb/oaiprovider/src/config
+cp /opt/toscience/conf/proai.properties /opt/toscience/git/to.science.oaiprovider/src/config
 editor /opt/toscience/conf/Identify.xml
 # copy Identify to your html root e.g. /drupal
 cp /opt/tosciene/conf/Identify.xml /opt/toscience/drupal
 
 h3. Prepare toscience
 
-bc.. curl -XPOST -uedoweb-admin localhost:9000/utils/initContentModels?namespace=""
+bc.. curl -XPOST -utoscience-admin localhost:9000/utils/initContentModels?namespace=""
 p. This enables the right disseminators in fedora
 
 h3. Build oai-pmh.war
 
-bc.. cd /opt/toscience/oaidnb/proai
+bc.. cd /opt/toscience/git/to.science.proai
 ant release
-cp dist/proai-1.1.3-1.jar ../oaiprovider/lib/
-cd /opt/toscience/oaidnb/oaiprovider
+cp dist/proai-1.1.3-1.jar ../to.science.oaiprovider/lib/
+cd /opt/toscience/git/to.science.oaiprovider
 ant release
-cp dist/oaiprovider.war /opt/toscience/fedora/tomcat/webapps/dnb-urn.war
+cp dist/oaiprovider.war /opt/toscience/fedora/tomcat/webapps/oai-pmh.war
 
 
 h1. Running PROAI
@@ -51,13 +51,13 @@ bc.. localhost:8080/manager/html/stop?path=/dnb-urn
 h2. Clean up
 
 bc.. mysql -u root -p
-DROP DATABASE oaidnb;
-CREATE DATABASE oaidnb
+DROP DATABASE oaipmh;
+CREATE DATABASE oaipmh
 
-bc.. rm -rf /opt/toscience/oaidnb/proaicache/*
+bc.. rm -rf /opt/toscience/oaipmh/cache/*
 
 h2. Start OAI-Service 
 
 bc.. localhost:8080/manager/html/start?path=/dnb-urn 
 
-p. "Top":https://github.com/edoweb/regal/wiki/home
+p. "Top":https://github.com/hbz/to,science/wiki/home
