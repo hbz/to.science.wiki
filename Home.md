@@ -1,6 +1,6 @@
 # to.science - repository for electronic documents and bibliographic data
 
-*Version 0.7.0*
+*Version 1.0.0*
 
 [About](https://github.com/hbz/to.science/wiki/about)
 
