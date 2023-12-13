@@ -41,11 +41,15 @@ p. Known Bug: If the installation fails to download typesafe_play2.3 dependency,
 
 bc.. ./install-to.science.api.sh
 
-h2. Restart and apply all changes
+h2. Configure components
 
 p. Copy all config files to the installed components
 
 bc.. ./copy-config.sh
+
+This will also copy the application configuration files, application.conf, to the local folders /etc/toscience/api, /etc/toscience/labels and /etc/toscience/forms, respectively.
+
+h2. Restart and apply all changes
 
 p. Finally
 
