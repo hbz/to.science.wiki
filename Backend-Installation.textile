@@ -85,24 +85,23 @@ p. Upload example metadata
 
 bc.. curl -i -uedoweb-admin:admin -XPUT http://localhost:9000/resource/test:1234/metadata --data-binary '@$HOME/local/opt/regal/regal-install/test.ntriple' -H "Content-Type:text/plain;charset=utf-8";echo
 
-h1. Update from source
+
+h1. Install additional components of to.science
+"Install cronjobs":https://github.com/hbz/to.science/wiki/Install-cronjobs
+"Frontend Installation":https://github.com/hbz/to.science/wiki/Frontend-Installation
+"OAI-PMH Installation":https://github.com/hbz/to.science/wiki/PROAI-Installation
+"Syncer Installation":https://github.com/hbz/to.science/wiki/Extension-Installation
+
+
+p. "Top":https://github.com/edoweb/regal/wiki/home
+
+h1. Update from source code
 
 h2. Update auf Produktion
 
-bc..  cd /opt/regal/regal-api
+bc..  cd /opt/toscience/git/to.science.api
 git pull
 git checkout master
-cd /opt/regal/regal-install
-git pull
-git checkout master
-./install-regal-api.sh
-# Java-Version zurück spielen
+. bin/deploy.sh
+. bin/install.sh
 # Folge den Anweisungen auf dem Bildschirm
-
-h1. Install OAI-PMH and regal-sync
-
-"OAI-PMH Installation":https://github.com/edoweb/regal/wiki/PROAI-Installation
-"Syncer Installation":https://github.com/edoweb/regal/wiki/Extension-Installation
-"Frontend Installation":https://github.com/edoweb/regal/wiki/Frontend-Installation
-
-p. "Top":https://github.com/edoweb/regal/wiki/home
