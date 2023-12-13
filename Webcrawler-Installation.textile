@@ -6,11 +6,11 @@ p. Install virtual Python3 including the hbz extension cdnparse
 
 *under Ubuntu:*
 
-bc..  sudo apt install python-virtualenv
+bc..  sudo apt install python-virtualenv 
 
-*under SLES:*
+p. *under SLES:*
 
-bc..  zypper install python3-virtualenv
+bc..  zypper install python3-virtualenv 
 
 Create a new virtual python under /opt/toscience/python3
 
