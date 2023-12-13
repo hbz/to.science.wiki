@@ -47,7 +47,7 @@ p. Copy all config files to the installed components
 
 bc.. ./copy-config.sh
 
-This will also copy the application configuration files, application.conf, to the local folders /etc/toscience/api, /etc/toscience/labels and /etc/toscience/forms, respectively.
+p. This will also copy the application configuration files, application.conf, to the local folders /etc/toscience/api, /etc/toscience/labels and /etc/toscience/forms, respectively.
 
 h2. Restart and apply all changes
 
