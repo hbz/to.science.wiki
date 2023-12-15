@@ -42,6 +42,8 @@ p. Known Bug: If the installation fails to download typesafe_play2.3 dependency,
 
 bc.. ./install-to.science.api.sh
 
+p. Install "to.science.labels":https://github.com/hbz/to.science.labels/ and "to.science.forms":https://github.com/hbz/to.science.forms/ . Follow the directions in the READMEs there.
+
 h2. Configure components
 
 p. Copy all config files to the installed components
