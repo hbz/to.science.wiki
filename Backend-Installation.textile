@@ -46,7 +46,8 @@ p. Install "to.science.labels":https://github.com/hbz/to.science.labels/tree/mas
 
 h2. Create Users
 
-p. Create Users with usernames and passwords as defined in to.science.install/variables.conf :
+p. Create Users with usernames and passwords as you have defined in to.science.install/variables.conf :
+
 - Create mysql user "root" with password $MYSQL_PASSWORD
 - Create mysql user "toscience" with password $PASSWORD
 - Create mysql user $FEDORA_USER with password $FEDORA_PASSWORD
