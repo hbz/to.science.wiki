@@ -45,7 +45,13 @@ p. Create Users with usernames and passwords as you have defined in to.science.i
 
 * Create mysql user "root" with password $MYSQL_PASSWORD
 * Create mysql user "toscience" with password $PASSWORD
-* Create mysql user $FEDORA_USER with password $FEDORA_PASSWORD
+
+bc..  sudo su; mysql -u root
+CREATE DATABASE regal_api;
+CREATE\|ALTER USER toscience IDENTIFIED BY '$PASSWORD';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, LOCK TABLES, CREATE TEMPORARY TABLES ON regal_api.* TO 'toscience'@'localhost' IDENTIFIED BY '$PASSWORD';
+
+p. * Create mysql user $FEDORA_USER with password $FEDORA_PASSWORD
 
 bc.. sudo su; mysql -u root
 CREATE DATABASE fedora3 DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_general_ci;
