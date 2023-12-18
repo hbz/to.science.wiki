@@ -49,7 +49,7 @@ p. Create Users with usernames and passwords as you have defined in to.science.i
 
 bc.. sudo su; mysql -u root
 CREATE DATABASE fedora3 DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_general_ci;
-CREATE USER '$FEDORA_USER'@'localhost' IDENTIFIED BY '$FEDORA_PASSWORD';
+CREATE|ALTER USER '$FEDORA_USER'@'localhost' IDENTIFIED BY '$FEDORA_PASSWORD';
 GRANT ALL ON fedora3.* TO '$FEDORA_USER'@'localhost';
 FLUSH PRIVILEGES;
 exit
