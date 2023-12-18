@@ -28,19 +28,14 @@ h2. Install
 
 p. This will install all components. 
 
-bc.. ./install-tomcat.sh
+bc.. ./install-elasticsearch.sh
 ./install-fedora.sh 
-./install-play.sh
-./install-elasticsearch.sh
+
 ./install-heritrix.sh
+./install-play.sh
+./install-tomcat.sh
+./install-to.science.api.sh
 
-p. Install toscience API
-
-bc.. ./install-to.science.api.sh
-
-p. Known Bug: If the installation fails to download typesafe_play2.3 dependency, simply try again please:
-
-bc.. ./install-to.science.api.sh
 
 p. Install "to.science.labels":https://github.com/hbz/to.science.labels/tree/master-sles#install-on-ubuntu and "to.science.forms":https://github.com/hbz/to.science.forms/tree/master-sles#install . Follow the directions in the "Install" section of the READMEs.
 
