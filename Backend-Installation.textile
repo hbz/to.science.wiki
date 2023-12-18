@@ -59,6 +59,7 @@ GRANT ALL ON fedora3.* TO '$FEDORA_USER'@'localhost';
 FLUSH PRIVILEGES;
 exit
 
+p.
 * Create mysql user "etikett" with password $MYSQL_LABELS_PASSWORD
 * Create mysql user "oaipmh" with password $MYSQL_OAI_PASSWORD
 * Create backend (API) user $ADMIN_USER with password $ADMIN_PASSWORD
