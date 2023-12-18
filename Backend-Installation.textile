@@ -48,9 +48,9 @@ h2. Create Users
 
 p. Create Users with usernames and passwords as you have defined in to.science.install/variables.conf :
 
-- Create mysql user "root" with password $MYSQL_PASSWORD
-- Create mysql user "toscience" with password $PASSWORD
-- Create mysql user $FEDORA_USER with password $FEDORA_PASSWORD
+* Create mysql user "root" with password $MYSQL_PASSWORD
+* Create mysql user "toscience" with password $PASSWORD
+* Create mysql user $FEDORA_USER with password $FEDORA_PASSWORD
 
 bc.. sudo su; mysql -u root
 CREATE DATABASE fedora3 DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_general_ci;
@@ -59,12 +59,12 @@ GRANT ALL ON fedora3.* TO '$FEDORA_USER'@'localhost';
 FLUSH PRIVILEGES;
 exit
 
-- Create mysql user "etikett" with password $MYSQL_LABELS_PASSWORD
-- Create mysql user "oaipmh" with password $MYSQL_OAI_PASSWORD
-- Create backend (API) user $ADMIN_USER with password $ADMIN_PASSWORD
-- Create fedora user $FEDORA_USER with password $FEDORA_PASSWORD
-- Create labels user "admin" with password $LABELS_PASSWORD
-- Create heritrix user "admin" with password $HERITRIX_PASSWORD
+* Create mysql user "etikett" with password $MYSQL_LABELS_PASSWORD
+* Create mysql user "oaipmh" with password $MYSQL_OAI_PASSWORD
+* Create backend (API) user $ADMIN_USER with password $ADMIN_PASSWORD
+* Create fedora user $FEDORA_USER with password $FEDORA_PASSWORD
+* Create labels user "admin" with password $LABELS_PASSWORD
+* Create heritrix user "admin" with password $HERITRIX_PASSWORD
 
 h2. Configure components
 
