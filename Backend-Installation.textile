@@ -98,9 +98,9 @@ bc.. git clone "https://github.com/hbz/<my_project>.resources.git" /etc/toscienc
 
 p. You will need labels.json in here. Create softlinks
 
-bc.. ln -s /etc/toscience/resources/labels.json /etc/toscience/api/resources.json
-ln -s /etc/toscience/resources/labels.json /etc/toscience/labels/resources.json
-ln -s /etc/toscience/resources/labels.json /etc/toscience/forms/resources.json
+bc.. ln -s /etc/toscience/resources/labels.json /etc/toscience/api/labels.json
+ln -s /etc/toscience/resources/labels.json /etc/toscience/labels/labels.json
+ln -s /etc/toscience/resources/labels.json /etc/toscience/forms/labels.json
 
 
 h2. Restart and apply all changes
