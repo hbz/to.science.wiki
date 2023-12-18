@@ -50,6 +50,8 @@ bc..  sudo su; mysql -u root
 CREATE DATABASE regal_api;
 CREATE\|ALTER USER toscience IDENTIFIED BY '$PASSWORD';
 GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, LOCK TABLES, CREATE TEMPORARY TABLES ON regal_api.* TO 'toscience'@'localhost' IDENTIFIED BY '$PASSWORD';
+FLUSH PRIVILEGES;
+exit
 
 p. * Create mysql user $FEDORA_USER with password $FEDORA_PASSWORD
 
