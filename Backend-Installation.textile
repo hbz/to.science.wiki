@@ -5,6 +5,7 @@ h3. Instructions for SLES 15 SP4
 h4. Create Linux User 'toscience'
 
 p. Create a Linux User "toscience" with yast2. Created an encrypted passwort:
+
 bc.. head -c 300 /dev/urandom | tr -cd '[a-zA-Z0-9-_]' | head -c 16
 
 choose home directory: /opt/toscience 
@@ -12,6 +13,7 @@ add to groups "users, root"
 
 Make the user a sudoer. Add one line to /etc/sudoers :
 edit /etc/sudoers
+
 bc.. toscience    ALL = (root) /bin/su
 wq
 
