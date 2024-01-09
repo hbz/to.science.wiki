@@ -8,7 +8,7 @@ p. Create a Linux User "toscience" with yast2. Created an encrypted passwort:
 
 bc.. head -c 300 /dev/urandom | tr -cd '[a-zA-Z0-9-_]' | head -c 16
 
-choose home directory: /opt/toscience 
+p. choose home directory: /opt/toscience 
 add to groups "users, root"
 
 Make the user a sudoer. Add one line to /etc/sudoers :
@@ -17,7 +17,7 @@ edit /etc/sudoers
 bc.. toscience    ALL = (root) /bin/su
 wq
 
-sudo su toscience
+p. sudo su toscience
 
 "See complete install protocol for ubuntu server 20.04 [Deprecated]":https://github.com/edoweb/regal/wiki/Ubuntu-Server-20.04-Preparations
 "See complete install protocol for ubuntu server 18.04 [Deprecated]":https://github.com/edoweb/regal/wiki/Ubuntu-Server-18.04-Preparations
