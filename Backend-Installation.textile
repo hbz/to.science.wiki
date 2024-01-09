@@ -26,8 +26,10 @@ bc.. zypper ref
 zypper in git
 
 p. java11-openjdk has been installed by default.                                                                                            elasticsearch-1.* is not compatible with java11, we need java8.                                                       
-# Java 8 mit zypper / offizielles SuSE Paket installieren:
-zypper search -s jdk
+
+Install Java 8 with zypper, this will install the official SuSE package:
+
+bc.. zypper search -s jdk
 Do you want to run 'zypper search-packages' now? yes
 Following packages were found in following modules:
 java-1_8_0-openjdk            Legacy Module (sle-module-legacy/15.3/x86_64)          SUSEConnect --product sle-module-legacy/15.3/x86_64
@@ -38,33 +40,32 @@ java-1_8_0-openjdk-headless   Legacy Module (sle-module-legacy/15.3/x86_64)     
 SUSEConnect --product sle-module-legacy/15.3/x86_64
   Successfully registered system
 zypper install java-1_8_0-openjdk-devel
-  # das installiert auch java-1_8_0-openjdk und java-1_8_0-openjdk-headless
-  Additional rpm output:
-  update-alternatives: using /usr/lib64/jvm/jre-1.8.0-openjdk to provide /usr/lib64/jvm/jre-1.8.0 (jre_1.8.0) in auto mode
 
-Java 11 mit yast deinstallieren.
-java -version
+p. This will also install java-1_8_0-openjdk and java-1_8_0-openjdk-headless
+
+Deinstall Java 11 with yast.
+
+bc.. java -version
 openjdk version "1.8.0_312"
 OpenJDK Runtime Environment (IcedTea 3.21.0) (build 1.8.0_312-b07 suse-3.61.3-x86_64)
 OpenJDK 64-Bit Server VM (build 25.312-b07, mixed mode)
 
-                                                            
-mariadb mit yast2 installieren (anstatt mysql-server).      
+p. Install mariadb with yast2 installieren (instead of mysql-server).      
 
+bc.. systemctl enable mariadb.service
 rcmysql start  
 
-Starte mariadb beim systemstart. Scheint kein default zu sein:
+h4. Install apache2
 
-  $ systemctl enable mariadb.service
+Install apache2 with yast2.                                                                                  
 
-# ******************************                                                                                                                              
-# apache2 mit yast2 installieren                                                                                     
-# ******************************
-Apache-Module installieren:
+Install Apache Modules:
+
+bc.. 
  sudo a2enmod proxy proxy_mod proxy_http rewrite mod_access_compat proxy_http mpm_event http2 proxy_fcgi setenvif
  systemctl start apache2.service
-# tail -99f /var/log/apache2/access_log
-sudo  chkconfig -a apache2   #  apache2 schon beim Booten starten
+ # tail -99f /var/log/apache2/access_log
+ sudo  chkconfig -a apache2   #  to start apache2 already while system reboot
 
 h3. Instructions for other Linux flavours (outdated)
 "See complete install protocol for ubuntu server 20.04 [Deprecated]":https://github.com/edoweb/regal/wiki/Ubuntu-Server-20.04-Preparations
