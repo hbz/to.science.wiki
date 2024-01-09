@@ -64,3 +64,9 @@ bc..
  systemctl start apache2.service
  # tail -99f /var/log/apache2/access_log
  sudo  chkconfig -a apache2   #  to start apache2 already while system reboot
+
+h3. System configuration
+
+p. Edit one line in /etc/hosts :
+ 127.0.0.1       &lt;YOUR_SERVERNAME&gt;  api.&lt;YOUR_SERVERNAME&gt;   localhost 
+ sudo service network restart
