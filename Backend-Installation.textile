@@ -96,7 +96,7 @@ Use templates and default configurations from
 "to.science.labels/conf.tmpl":https://github.com/hbz/to.science.labels/tree/master-sles/conf.tmpl 
 "to.science.forms/conf.tmpl":https://github.com/hbz/to.science.forms/tree/master-sles/conf.tmpl . 
 
-You will need to copy the routes file in to.science.api/conf.tmpl to /etc/toscience/api .
+The routes file in to.science.api/conf.tmpl needs to be copied to /etc/toscience/api . The install script install-to.science.api.sh has already done this for you.
 
 p. Download resources for your project to local resources directory
 
