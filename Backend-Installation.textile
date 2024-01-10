@@ -62,6 +62,12 @@ FLUSH PRIVILEGES;
 exit
 
 p. * Create mysql user "etikett" with password $MYSQL_LABELS_PASSWORD
+
+bc.. mysql -u root
+CREATE DATABASE etikett  DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_general_ci;
+CREATE USER 'etikett'@'localhost' IDENTIFIED BY '$MYSQL_LABELS_PASSWORD';
+GRANT ALL ON etikett.* TO 'etikett'@'localhost';
+
 * Create mysql user "oaipmh" with password $MYSQL_OAI_PASSWORD
 * Create backend (API) user $ADMIN_USER with password $ADMIN_PASSWORD
 
