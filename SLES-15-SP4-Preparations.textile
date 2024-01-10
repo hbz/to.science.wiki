@@ -66,11 +66,13 @@ bc..
  sudo  chkconfig -a apache2   #  to start apache2 already while system reboot
 
 h3. Install php56-fpm
-(this belongs to the frontend installation)
+
+p. (this belongs to the frontend installation)
 ...
 
 h3. Install Redland Bindings for PHP56
-(this belongs to the frontend installation)
+
+p. (this belongs to the frontend installation)
 ...
 
 h3. System configuration
