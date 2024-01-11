@@ -106,7 +106,7 @@ toscience.turtle -> /opt/toscience/git/to.science.labels/conf.tmpl/toscience.tur
 
 p. The file logback.xml in to.science.labels/conf.tmpl/ has not been symlinked but copied to /etc/toscience/labels. This is because we want to change the log level from time to time and not always use the default configuration. Do so with other config files which you might want to change (or do a pull request to permanently change them in the repository).
 
-p. In the course of this work, the routes file in to.science.api/conf.tmpl needs to be symlinked to /etc/toscience/api . The install script install-to.science.api.sh has already done this for you.
+p. In the course of this work, the routes file in to.science.api/conf.tmpl needs to be symlinked to /etc/toscience/api . The install script install-to.science.api.sh has already done this for you. The routes files of the other applications (labels, forms) need to be symlinked to /etc/toscience/labels and /etc/toscience/forms, respectively, also.
 
 p. Download resources for your project to local resources directory
 
