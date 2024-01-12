@@ -46,6 +46,10 @@ http://localhost/edoweb/config/storage
 
 Please set the api host to the full url of your regal-api installation, e.g. https://api.localhost. If you have installed regal-api as is, it will come with a faked user authentication that provides three users: edoweb-admin, edoweb-editor and edoweb-reader. With fake user authentication, the api will accept any password for the three users, so you can set all three passwords to an arbitrary string.  
 
+Configure accounts at
+
+https://localhost/edoweb/config/accounts
+
 h1. Remove/Reinstall Drupal
 
 p. To remove or reinstall drupal simpley delete the drupal directory and drop the database
