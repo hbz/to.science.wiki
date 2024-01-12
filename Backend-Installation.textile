@@ -118,6 +118,9 @@ bc.. ln -s /etc/toscience/resources/labels.json /etc/toscience/api/labels.json
 ln -s /etc/toscience/resources/labels.json /etc/toscience/labels/labels.json
 ln -s /etc/toscience/resources/labels.json /etc/toscience/forms/labels.json
 
+p. Create softlinks for other resources in the conf dirs as well:
+
+bc.. ln -s /etc/toscience/resources/wglcontributor.csv /etc/toscience/api/wglcontributor.csv
 
 h2. Restart and apply all changes
 
@@ -137,7 +140,7 @@ Each fake user represents a role. The admin role is allowed to do anything. The 
 
 h2. Integration Test
 
-bc.. cd ~/local/opt/regal/regal-install
+bc.. cd ~/git/to.science.install
 
 bc.. ./run-integration-tests.sh
 
