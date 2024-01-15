@@ -28,7 +28,7 @@ p. Install basic cronjobs for a toscience instance that has webcrawling faciliti
 
 crontab -e
 
-bc .. # m h  dom mon dow   command
+bc .. \# m h  dom mon dow   command
 # Update Metadata (lobdify & enrich)
 0 5 * * 6 /opt/toscience/bin/updateAll.sh > /dev/null
 # Anonymize local apache logs
