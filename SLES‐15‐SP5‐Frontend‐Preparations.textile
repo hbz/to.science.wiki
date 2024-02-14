@@ -102,7 +102,8 @@ sudo zypper install apache2-mod_fcgid
 Deinstall: apache2-prefork, apache2-mod_php56
 
 vim /etc/sysconfig/apache2
-   APACHE_MODULES="setenvif proxy  proxy_fcgi fcgid" # those must be included
+
+bc..   APACHE_MODULES="setenvif proxy  proxy_fcgi fcgid" # those must be included
    APACHE_MPM="event"
 
 Create a file mod_fcgid.conf
@@ -115,7 +116,7 @@ bc..    DirectoryIndex index.php
         #CGIPassAuth on
     </FilesMatch>
 
-h4. Enable modules and restart services
+h3. Enable modules and restart services
 
 sudo a2enmod proxy
 sudo a2enmod proxy_fcgi
