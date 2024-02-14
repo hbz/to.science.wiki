@@ -62,7 +62,7 @@ bc.. diff php-fpm.conf.default php-fpm.conf
 > pm.status_path = /status
 
 
-cd /etc/php56/conf.d
+# cd /etc/php56/conf.d
 cp dom.ini fpm.ini
 vim fpm.ini
 extension=fpm.so
