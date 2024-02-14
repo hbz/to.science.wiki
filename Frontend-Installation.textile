@@ -25,7 +25,27 @@ upload_max_filesize = 2048M
 bc..  mysql -u root -p
 CREATE DATABASE drupal;
 CREATE USER drupal IDENTIFIED BY 'admin';
-GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER, LOCK TABLES, CREATE TEMPORARY TABLES ON drupal.* TO 'drupal'@'localhost' IDENTIFIED BY 'admin';
+GRANT ALL ON drupal.* TO 'drupal'@'localhost' IDENTIFIED BY 'admin';
+FLUSH PRIVILEGES;
+
+p. Change settings.php to respect the database and the user for Drupal:
+
+vim /opt/toscience/drupal/sites/default/settings.php
+bc.. $databases = array (
+  'default' =>
+  array (
+    'default' =>
+    array (
+      'database' => 'drupal',
+      'username' => 'drupal',
+      'password' => '01edo02web23',
+      'host' => 'localhost',
+      'port' => '',
+      'driver' => 'mysql',
+      'prefix' => '',
+    ),
+  ),
+);
 
 p. *Install*
 Browse to Drupal http://localhost and select *"Minimal Installation"*. Navigate to the frontpage.
