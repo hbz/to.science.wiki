@@ -1,8 +1,8 @@
 h2. Install php56 and php56-fpm
 
 Add software repositories for php56:
-    PHP 5.6 for SLES 15.3 from here: https://build.opensuse.org/package/binaries/home:zippy:jx:packages-ready/php5/openSUSE_Leap_15.3
-    PHP 5.6 for SLES 15.4 from here: https://build.opensuse.org/package/binaries/home:zippy:jx:packages-ready/php5/15.4 
+    "PHP 5.6 for SLES 15.3 from here":https://build.opensuse.org/package/binaries/home:zippy:jx:packages-ready/php5/openSUSE_Leap_15.3
+    "PHP 5.6 for SLES 15.4 from here":https://build.opensuse.org/package/binaries/home:zippy:jx:packages-ready/php5/15.4 
 
 php56-fpm = fastcgi process manager for php.
 
