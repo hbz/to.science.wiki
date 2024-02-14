@@ -31,6 +31,7 @@ FLUSH PRIVILEGES;
 p. Change settings.php to respect the database and the user for Drupal:
 
 vim /opt/toscience/drupal/sites/default/settings.php
+
 bc.. $databases = array (
   'default' =>
   array (
