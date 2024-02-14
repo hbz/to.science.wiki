@@ -14,7 +14,8 @@ h3. Configure php56-fastcgi (fpm):
 
 sudo systemctl stop apache2
 
-# Install php56-fpm as an independent service:
+h4. Install php56-fpm as an independent service
+
 sudo cp /etc/php56/fpm/php-fpm.conf.default  /etc/php56/fpm/php-fpm.conf
 Make the following changes to php-fpm.conf in a production setting:
 
@@ -61,14 +62,15 @@ bc.. diff php-fpm.conf.default php-fpm.conf
 ---
 > pm.status_path = /status
 
-
-# cd /etc/php56/conf.d
+h4. Create init file
+ 
+cd /etc/php56/conf.d
 cp dom.ini fpm.ini
 vim fpm.ini
 extension=fpm.so
 wq
 
-Link to start script:
+h4. Link to start script:
 
 cd  /etc/systemd/system/php-fpm.service
 
