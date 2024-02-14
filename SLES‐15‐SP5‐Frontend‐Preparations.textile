@@ -94,7 +94,7 @@ sudo systemctl start php56-fpm.service
 Is the service listening to port 10000 ?
 ss -lnpt | grep 10000
 
-h3. Configure Apache2 PHP5 wit the FastCGI Process Manager (FPM)
+h3. Configure Apache2 to work with the PHP56 FastCGI Process Manager (FPM)
 
 sudo zypper install apache2-event
 sudo zypper install apache2-mod_fcgid
@@ -103,7 +103,7 @@ Deinstall: apache2-prefork, apache2-mod_php56
 
 vim /etc/sysconfig/apache2
 
-bc..   APACHE_MODULES="setenvif proxy  proxy_fcgi fcgid" # those must be included
+   APACHE_MODULES="setenvif proxy  proxy_fcgi fcgid" # those must be included
    APACHE_MPM="event"
 
 Create a file mod_fcgid.conf
@@ -116,7 +116,7 @@ bc..    DirectoryIndex index.php
         #CGIPassAuth on
     </FilesMatch>
 
-h3. Enable modules and restart services
+h3. Enable Modules and Restart Services
 
 sudo a2enmod proxy
 sudo a2enmod proxy_fcgi
