@@ -7,7 +7,7 @@ Add software repositories for php56:
 php56-fpm = fastcgi process manager for php.
 
 Use YaST2 to install:
-php56, php56-curl, php56-devel, php56-dom, php56-fastcgi, php56-fpm, php56-gd, php56-json, php56-mbstring, php56-mysql, php56-openssl, php56-pdo .
+php56, php56-curl, php56-devel, php56-dom, php56-fastcgi, php56-fpm, php56-gd, php56-intl, php56-json, php56-mbstring, php56-mysql, php56-openssl, php56-pdo .
 
 
 h3. Configure php56-fastcgi (fpm):
