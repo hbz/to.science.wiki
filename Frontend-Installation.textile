@@ -60,17 +60,24 @@ h1. Install to.science.drupal
 
 p. Follow "these":https://github.com/hbz/to.science.drupal/blob/master/README.md instructions: "README.md":https://github.com/hbz/to.science.drupal/blob/master/README.md
 
-h1. Connect to regal-api
+h1. Connect to a to.science.api (Backend)
 
 Configuration against a toscience api takes place at
 
-http://localhost/edoweb/config/storage
+http://localhost/edoweb/config/storage.
 
-Please set the api host to the full url of your toscience api installation, e.g. https://api.localhost. If you have installed to.science.api as is, it will come with a faked user authentication that provides three users: toscience-admin, toscience-editor and toscience-reader. With fake user authentication, the api will accept any password for the three users. Use ADMIN_USER and ADMIN_PASSWOR that you have defined in to.science.install/variables.conf.
+Please set the api host to the full url of your toscience api installation, e.g. https://api.localhost. 
+
+If you have installed to.science.api as is, it will come with a faked user authentication that provides three users: 
+
+toscience-admin, toscience-editor and toscience-reader. 
+
+With fake user authentication, the api will accept any password for the three users, so you can set all three passwords to an arbitrary string.
+Use ADMIN_USER and ADMIN_PASSWORD that you have defined in to.science.install/variables.conf.
 
 Configure accounts at
 
-https://localhost/edoweb/config/accounts
+https://localhost/edoweb/config/accounts .
 
 Use ADMIN_PASSWORD from variables.conf for all API users. Use LABELS_PASSWORD for Etikett Password.
 
