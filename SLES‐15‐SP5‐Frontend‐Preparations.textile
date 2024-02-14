@@ -7,6 +7,7 @@ php56, php56-curl, php56-devel, php56-dom, php56-fastcgi, php56-fpm, php56-gd, p
 
 
 h3. Configure php56-fastcgi (fpm):
+
 sudo systemctl stop apache2
 
 # Install php56-fpm as an independent service:
@@ -37,6 +38,7 @@ sudo systemctl start php56-fpm.service
 ss -lnpt | grep 10000
 
 h3. Configure Apache2 PHP5 wit the FastCGI Process Manager (FPM)
+
 sudo zypper install apache2-event
 sudo zypper install apache2-mod_fcgid
 
