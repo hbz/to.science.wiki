@@ -1,0 +1,65 @@
+h2. Install php56 and php56-fpm
+
+php56-fpm = fastcgi process manager for php.
+
+Use YaST2 to install:
+php56, php56-curl, php56-devel, php56-dom, php56-fastcgi, php56-fpm, php56-gd, php56-json, php56-mbstring, php56-mysql, php56-openssl, php56-pdo .
+
+
+h3. Configure php56-fastcgi (fpm):
+sudo systemctl stop apache2
+
+# Install php56-fpm as an independent service:
+sudo cp /etc/php56/fpm/php-fpm.conf.default  /etc/php56/fpm/php-fpm.conf
+  user = toscience
+  group = users
+# Change the port here:
+  listen = 127.0.0.1:10000
+
+cd /etc/php56/conf.d
+cp dom.ini fpm.ini
+vim fpm.ini
+extension=fpm.so
+wq
+
+Link to start script:
+
+cd  /etc/systemd/system/php-fpm.service
+
+ln -s /usr/lib/systemd/system/php56-fpm.service
+
+ln -s /usr/lib/systemd/system/php56-fpm.service
+
+sudo systemctl enable --now php56-fpm
+
+sudo systemctl start php56-fpm.service
+# is the service listening to port 10000 ?
+ss -lnpt | grep 10000
+
+h3. Configure Apache2 PHP5 wit the FastCGI Process Manager (FPM)
+sudo zypper install apache2-event
+sudo zypper install apache2-mod_fcgid
+
+Deinstall: apache2-prefork, apache2-mod_php56
+
+vim /etc/sysconfig/apache2
+   APACHE_MODULES="setenvif proxy  proxy_fcgi fcgid" # those must be included
+   APACHE_MPM="event"
+# Create a file mod_fcgid.conf
+edit /etc/apache2/conf.d/mod_fcgid.conf
+# Add the following content at the end:
+DirectoryIndex index.php
+<FilesMatch "\.php$">
+    SetHandler "proxy:fcgi://127.0.0.1:10000/"
+    #CGIPassAuth on
+</FilesMatch>
+sudo a2enmod proxy
+sudo a2enmod proxy_fcgi
+sudo a2enmod setenvif
+sudo a2enmod fcgid
+
+sudo service php56-fpm restart
+
+sudo systemctl restart apache2
+
+sudo systemctl start mariadb
