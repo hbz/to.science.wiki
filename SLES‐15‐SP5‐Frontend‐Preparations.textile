@@ -16,10 +16,50 @@ sudo systemctl stop apache2
 
 # Install php56-fpm as an independent service:
 sudo cp /etc/php56/fpm/php-fpm.conf.default  /etc/php56/fpm/php-fpm.conf
-  user = toscience
-  group = users
-# Change the port here:
-  listen = 127.0.0.1:10000
+Make the following changes to php-fpm.conf in a production setting:
+
+bc.. diff php-fpm.conf.default php-fpm.conf
+149,150c149,152
+< user = nobody
+< group = nobody
+---
+> ;user = toscience
+> ;group = users
+> user = wwwrun
+> group = wwwrun
+164c166
+< listen = 127.0.0.1:9000
+---
+> listen = 127.0.0.1:10000
+176a179,180
+> listen.owner = wwwrun
+> listen.group = wwwrun
+230a235
+> ;pm = static
+241c246
+< pm.max_children = 5
+---
+> pm.max_children = 256
+246c251
+< pm.start_servers = 2
+---
+> pm.start_servers = 56
+251c256
+< pm.min_spare_servers = 1
+---
+> pm.min_spare_servers = 32
+256c261
+< pm.max_spare_servers = 3
+---
+> pm.max_spare_servers = 128
+261c266
+< ;pm.process_idle_timeout = 10s;
+---
+> pm.process_idle_timeout = 10s;
+366c371
+< ;pm.status_path = /status
+---
+> pm.status_path = /status
 
 cd /etc/php56/conf.d
 cp dom.ini fpm.ini
