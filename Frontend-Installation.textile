@@ -56,7 +56,7 @@ p. Secure
 bc.. chmod 755 ~/local/opt/regal/drupal/sites/default
 chmod 755 ~/local/opt/regal/drupal/sites/default/settings.php
 
-h1. Install regal-drupal
+h1. Install to.science.drupal
 
 p. Follow "these":https://github.com/hbz/to.science.drupal/blob/master/README.md instructions: "README.md":https://github.com/hbz/to.science.drupal/blob/master/README.md
 
