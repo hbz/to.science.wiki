@@ -39,7 +39,7 @@ bc.. $databases = array (
     array (
       'database' => 'drupal',
       'username' => 'drupal',
-      'password' => '01edo02web23',
+      'password' => '*',
       'host' => 'localhost',
       'port' => '',
       'driver' => 'mysql',
