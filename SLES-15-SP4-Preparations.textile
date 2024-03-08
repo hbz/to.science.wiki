@@ -53,6 +53,13 @@ p. Install mariadb with yast2 installieren (instead of mysql-server).
 bc.. systemctl enable mariadb.service
 rcmysql start  
 
+Increase max connections and max allowed packet in a production setup:
+
+bc..  # The MariaDBserver
+[mysqld]
+max_connections=500
+max_allowed_packet  = 16M
+
 h3. Install apache2
 
 Install apache2 with yast2.                                                                                  
