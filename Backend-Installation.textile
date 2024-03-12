@@ -34,6 +34,8 @@ bc.. sudo su
 ./install-tomcat.sh
  mkdir /etc/toscience
  mkdir /etc/toscience/api
+ chown toscience:users /etc/toscience
+ chown toscience:users /etc/toscience/api
 ctrl-D # become toscience again
 ./install-fedora.sh 
 ./install-heritrix.sh
