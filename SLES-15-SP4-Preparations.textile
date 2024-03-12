@@ -43,19 +43,20 @@ Then install java-1_8_0-openjdk-devel with YaST2.
 
 p. This will also install java-1_8_0-openjdk and java-1_8_0-openjdk-headless
 
-Deinstall Java 11 with yast.
+Deinstall Java 17, or whatever is your currently installed Java version - if not 8 -, with yast.
 
 bc.. java -version
-openjdk version "1.8.0_312"
-OpenJDK Runtime Environment (IcedTea 3.21.0) (build 1.8.0_312-b07 suse-3.61.3-x86_64)
-OpenJDK 64-Bit Server VM (build 25.312-b07, mixed mode)
+openjdk version "1.8.0_392"
+OpenJDK Runtime Environment (IcedTea 3.29.0) (build 1.8.0_392-b08 suse-150000.3.85.1-x86_64)
+OpenJDK 64-Bit Server VM (build 25.392-b08, mixed mode)
 
-p. Install mariadb with yast2 installieren (instead of mysql-server).      
+p. Install mariadb with yast2 (instead of mysql-server).      
 
 bc.. systemctl enable mariadb.service
 rcmysql start  
 
 Increase max connections and max allowed packet in a production setup:
+Edit /etc/my.cnf
 
 bc..  # The MariaDBserver
 [mysqld]
