@@ -32,6 +32,8 @@ p. This will install all components.
 bc.. sudo su
 ./install-elasticsearch.sh
 ./install-tomcat.sh
+ mkdir /etc/toscience
+ mkdir /etc/toscience/api
 ctrl-D # become toscience again
 ./install-fedora.sh 
 ./install-heritrix.sh
