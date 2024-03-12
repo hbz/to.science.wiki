@@ -29,7 +29,8 @@ h2. Install
 
 p. This will install all components. 
 
-bc.. ./install-elasticsearch.sh
+bc.. sudo su
+./install-elasticsearch.sh
 ./install-fedora.sh 
 ./install-heritrix.sh
 ./install-play.sh
