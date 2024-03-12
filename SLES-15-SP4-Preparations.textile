@@ -38,6 +38,10 @@ java-1_8_0-openjdk-headless   Legacy Module (sle-module-legacy/15.3/x86_64)     
 SUSEConnect --product sle-module-legacy/15.3/x86_64
   Successfully registered system
 zypper install java-1_8_0-openjdk-devel
+sle-module-legacy-release
+
+OR activate sle-module-legacy-release 15.5 in YaST2 - Package Manager.
+Then install java-1_8_0-openjdk-devel with YaST2.
 
 p. This will also install java-1_8_0-openjdk and java-1_8_0-openjdk-headless
 
