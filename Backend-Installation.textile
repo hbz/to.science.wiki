@@ -1,6 +1,6 @@
 h2. Install Required System Components
 
-"Install protocol for SLES 15 SP4":https://github.com/hbz/to.science/wiki/SLES-15-SP4-Preparations
+"Install protocol for SLES 15 SP5":https://github.com/hbz/to.science/wiki/SLES-15-SP5-Preparations
 "Install protocol for Ubuntu Server 20.04 [Deprecated]":https://github.com/hbz/to.science/wiki/Ubuntu-Server-20.04-Preparations
 "Install protocol for Ubuntu Server 18.04 [Deprecated]":https://github.com/hbz/to.science/wiki/Ubuntu-Server-18.04-Preparations
 
