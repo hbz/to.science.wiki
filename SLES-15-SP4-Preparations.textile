@@ -27,8 +27,7 @@ p. java11-openjdk has been installed by default.                                
 
 Install Java 8 with zypper, this will install the official SuSE package:
 
-bc.. zypper search -s jdk
-Do you want to run 'zypper search-packages' now? yes
+bc.. zypper search-packages -s jdk
 Following packages were found in following modules:
 java-1_8_0-openjdk            Legacy Module (sle-module-legacy/15.3/x86_64)          SUSEConnect --product sle-module-legacy/15.3/x86_64
 java-1_8_0-openjdk-demo       Legacy Module (sle-module-legacy/15.3/x86_64)          SUSEConnect --product sle-module-legacy/15.3/x86_64
@@ -38,9 +37,8 @@ java-1_8_0-openjdk-headless   Legacy Module (sle-module-legacy/15.3/x86_64)     
 SUSEConnect --product sle-module-legacy/15.3/x86_64
   Successfully registered system
 zypper install java-1_8_0-openjdk-devel
-sle-module-legacy-release
 
-OR activate sle-module-legacy-release 15.5 in YaST2 - Package Manager.
+OR, if you can't use SUSEConnect, activate sle-module-legacy-release 15.5 in YaST2 - Package Manager.
 Then install java-1_8_0-openjdk-devel with YaST2.
 
 p. This will also install java-1_8_0-openjdk and java-1_8_0-openjdk-headless
