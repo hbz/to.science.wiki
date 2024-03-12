@@ -36,7 +36,7 @@ ctrl-D # become toscience again
 ./install-fedora.sh 
 ./install-heritrix.sh
 ./install-play.sh
-./install-to.science.api.sh
+./install-toscience-api.sh
 
 p. Install "to.science.labels":https://github.com/hbz/to.science.labels/tree/master-sles#install-on-ubuntu and "to.science.forms":https://github.com/hbz/to.science.forms/tree/master-sles#install . Follow the directions in the "Install" section of the READMEs.
 
