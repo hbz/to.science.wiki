@@ -32,22 +32,21 @@ p. This will install all required software components.
 bc.. sudo su
 ./install-elasticsearch.sh
 ./install-tomcat.sh
-
- mkdir /etc/toscience
- mkdir /etc/toscience/api
- mkdir /etc/toscience/labels
- mkdir /etc/toscience/forms
- chown toscience:users /etc/toscience
- chown toscience:users /etc/toscience/api
- chown toscience:users /etc/toscience/labels
- chown toscience:users /etc/toscience/forms
-
 ctrl-D # become toscience again
 ./install-fedora.sh 
 ./install-heritrix.sh
 ./install-play.sh
 
 h2. Configure components
+
+bc.. mkdir /etc/toscience
+mkdir /etc/toscience/api
+mkdir /etc/toscience/labels
+mkdir /etc/toscience/forms
+chown toscience:users /etc/toscience
+chown toscience:users /etc/toscience/api
+chown toscience:users /etc/toscience/labels
+chown toscience:users /etc/toscience/forms
 
 p. Copy all config files to the installed components
 
