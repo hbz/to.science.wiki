@@ -47,7 +47,7 @@ h3. Install to.science.labels
 bc.. cd /opt/toscience/git
 git clone https://github.com/hbz/to.science.labels.git
 cd to.science.labels
-checkout master-sles
+git checkout master-sles
 . bin/deploy.sh master-sles
 . bin/install.sh
 
@@ -56,7 +56,7 @@ h3. Install to.science.forms
 bc.. cd /opt/toscience/git
 git clone https://github.com/hbz/to.science.forms.git
 cd to.science.forms
-checkout master-sles
+git checkout master-sles
 . bin/deploy.sh master-sles
 . bin/install.sh
 
