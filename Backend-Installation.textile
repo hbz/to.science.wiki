@@ -60,7 +60,10 @@ p. Copy all config files to the installed components
 
 bc.. ./copy-config.sh
 
-p. This will also copy the application configuration files, *application.conf*, to the local folders /etc/toscience/api, /etc/toscience/labels and /etc/toscience/forms, respectively.
+p. Run a second copy script as super user
+
+bc.. sudo su
+./sudo-copy-config.sh
 
 h3. Install to.science.api
 
