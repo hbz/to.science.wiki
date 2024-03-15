@@ -48,6 +48,12 @@ chown toscience:users /etc/toscience/api
 chown toscience:users /etc/toscience/labels
 chown toscience:users /etc/toscience/forms
 
+p. Download resources for you project to the /etc/toscience/resources folder. For example, for the hbz edoweb projekt,
+
+bc.. git clone https://github.com/hbz/edoweb.resources.git /etc/toscience/resources
+
+Create your own repo for your project's resources or use local files.
+
 p. Copy all config files to the installed components
 
 bc.. ./copy-config.sh
