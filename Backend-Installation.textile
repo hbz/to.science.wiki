@@ -42,7 +42,23 @@ ctrl-D # become toscience again
 ./install-play.sh
 ./install-toscience-api.sh
 
-p. Install "to.science.labels":https://github.com/hbz/to.science.labels/tree/master-sles#install-on-ubuntu and "to.science.forms":https://github.com/hbz/to.science.forms/tree/master-sles#install . Follow the directions in the "Install" section of the READMEs.
+h3. Install to.science.labels
+
+bc.. cd /opt/toscience/git
+git clone https://github.com/hbz/to.science.labels.git
+cd to.science.labels
+checkout master-sles
+. bin/deploy.sh master-sles
+. bin/install.sh
+
+h3. Install to.science.forms
+
+bc.. cd /opt/toscience/git
+git clone https://github.com/hbz/to.science.forms.git
+cd to.science.forms
+checkout master-sles
+. bin/deploy.sh master-sles
+. bin/install.sh
 
 h2. Create Users
 
