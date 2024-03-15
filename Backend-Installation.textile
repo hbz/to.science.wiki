@@ -60,18 +60,13 @@ bc.. ./copy-config.sh
 
 p. This will also copy the application configuration files, *application.conf*, to the local folders /etc/toscience/api, /etc/toscience/labels and /etc/toscience/forms, respectively.
 
-p. Create and edit other files in the *local application conf dirs*
+h3. Install to.science.api
 
-bc.. /etc/toscience/api
-/etc/toscience/labels
-/etc/toscience/forms
+bc.. ./install-toscience-api.sh
 
-p. To do so, use templates and default configurations from 
-"to.science.api/conf.tmpl":https://github.com/hbz/to.science.api/tree/iphthimeSetup/conf.tmpl
-"to.science.labels/conf.tmpl":https://github.com/hbz/to.science.labels/tree/master-sles/conf.tmpl 
-"to.science.forms/conf.tmpl":https://github.com/hbz/to.science.forms/tree/master-sles/conf.tmpl . 
+h3. Install to.science.labels
 
-Create symbolic links to the default configuration files in the conf.tmpl/ directory which you have checked out from github.
+p. Create symbolic links to the default configuration files in the conf.tmpl/ directory which you have checked out from github.
 For example, for to.science.labels:
 
 bc.. cd /etc/toscience/labels; ls -l
@@ -80,30 +75,6 @@ evolutions -> /opt/toscience/git/to.science.labels/conf.tmpl/evolutions/
 routes -> /opt/toscience/git/to.science.labels/conf.tmpl/routes
 toscience.turtle -> /opt/toscience/git/to.science.labels/conf.tmpl/toscience.turtle
 
-p. The file logback.xml in to.science.labels/conf.tmpl/ has not been symlinked but copied to /etc/toscience/labels. This is because we want to change the log level from time to time and not always use the default configuration. Do so with other config files which you might want to change (or do a pull request to permanently change them in the repository).
-
-p. In the course of this work, the routes file in to.science.api/conf.tmpl needs to be symlinked to /etc/toscience/api . The install script install-to.science.api.sh has already done this for you. The routes files of the other applications (labels, forms) need to be symlinked to /etc/toscience/labels and /etc/toscience/forms, respectively, also.
-
-p. Download resources for your project to local resources directory
-
-bc.. git clone "https://github.com/hbz/<my_project>.resources.git" /etc/toscience/resources
-
-p. You will need labels.json of resources in local application conf dirs. Create softlinks
-
-bc.. ln -s /etc/toscience/resources/labels.json /etc/toscience/api/labels.json
-ln -s /etc/toscience/resources/labels.json /etc/toscience/labels/labels.json
-ln -s /etc/toscience/resources/labels.json /etc/toscience/forms/labels.json
-
-p. Create softlinks for other resources in the conf dirs as well:
-
-bc.. ln -s /etc/toscience/resources/wglcontributor.csv /etc/toscience/api/wglcontributor.csv
-
-
-h3. Install to.science.api
-
-bc.. ./install-toscience-api.sh
-
-h3. Install to.science.labels
 
 bc.. cd /opt/toscience/git
 git clone https://github.com/hbz/to.science.labels.git
