@@ -71,31 +71,11 @@ bc.. ./install-toscience-api.sh
 
 h3. Install to.science.labels
 
-p. Create symbolic links to the default configuration files in the conf.tmpl/ directory which you have checked out from github.
-For example, for to.science.labels:
-
-bc.. cd /etc/toscience/labels; ls -l
-ddc.turtle -> /opt/toscience/git/to.science.labels/conf.tmpl/ddc.turtle
-evolutions -> /opt/toscience/git/to.science.labels/conf.tmpl/evolutions/
-routes -> /opt/toscience/git/to.science.labels/conf.tmpl/routes
-toscience.turtle -> /opt/toscience/git/to.science.labels/conf.tmpl/toscience.turtle
-
-
-bc.. cd /opt/toscience/git
-git clone https://github.com/hbz/to.science.labels.git
-cd to.science.labels
-git checkout master-sles
-. bin/deploy.sh master-sles
-. bin/install.sh
+bc.. ./install-toscience-labels.sh
 
 h3. Install to.science.forms
 
-bc.. cd /opt/toscience/git
-git clone https://github.com/hbz/to.science.forms.git
-cd to.science.forms
-git checkout master-sles
-. bin/deploy.sh master-sles
-. bin/install.sh
+bc.. ./install-toscience-forms.sh
 
 h2. Create Users
 
