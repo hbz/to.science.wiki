@@ -39,6 +39,8 @@ ctrl-D # become toscience again
 
 h2. Configure components
 
+p. Create local resource dirs
+
 bc.. mkdir /etc/toscience
 mkdir /etc/toscience/api
 mkdir /etc/toscience/labels
