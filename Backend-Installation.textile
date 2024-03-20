@@ -140,7 +140,8 @@ h2. Restart and apply all changes
 
 p. Finally
 
-bc.. ./restart-all.sh
+bc.. sudo su
+./restart-all.sh
 
 h2. *Ready ?!*
 
