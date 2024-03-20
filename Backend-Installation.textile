@@ -82,14 +82,20 @@ h2. Create Users
 p. Create Users with usernames and passwords as you have defined in to.science.install/variables.conf :
 
 * Create mysql user "root" with password $MYSQL_PASSWORD
+
+bc.. sudo su; mysql -u root
+Alter user 'root'@'localhost' identified by '$MYSQL_PASSWORD';
+flush privileges;
+exit;
+
 * Create mysql user "toscience" with password $PASSWORD
 
 bc..  sudo su; mysql -u root
 CREATE DATABASE regal_api;
-CREATE\|ALTER USER toscience IDENTIFIED BY '$PASSWORD';
+CREATE\|ALTER USER 'toscience'@'localhost' IDENTIFIED BY '$PASSWORD';
 GRANT ALL ON regal_api.* TO 'toscience'@'localhost';
 FLUSH PRIVILEGES;
-exit
+EXIT;
 
 p. * Create mysql user $FEDORA_USER with password $FEDORA_PASSWORD
 
@@ -98,7 +104,7 @@ CREATE DATABASE fedora3 DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_general_
 CREATE\|ALTER USER '$FEDORA_USER'@'localhost' IDENTIFIED BY '$FEDORA_PASSWORD';
 GRANT ALL ON fedora3.* TO '$FEDORA_USER'@'localhost';
 FLUSH PRIVILEGES;
-exit
+EXIT;
 
 p. * Create mysql user "etikett" with password $MYSQL_LABELS_PASSWORD
 
@@ -106,14 +112,29 @@ bc.. mysql -u root
 CREATE DATABASE etikett  DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_general_ci;
 CREATE USER 'etikett'@'localhost' IDENTIFIED BY '$MYSQL_LABELS_PASSWORD';
 GRANT ALL ON etikett.* TO 'etikett'@'localhost';
+FLUSH PRIVILEGES;
+exit;
 
-* Create mysql user "oaipmh" with password $MYSQL_OAI_PASSWORD
-* Create backend (API) user $ADMIN_USER with password $ADMIN_PASSWORD
+p. Create mysql user "oaipmh" with password $MYSQL_OAI_PASSWORD
+
+bc.. mysql -u root
+CREATE DATABASE oaipmh DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_general_ci;
+CREATE USER 'oaipmh'@'localhost' IDENTIFIED BY '$MYSQL_OAI_PASSWORD';
+GRANT ALL ON oaipmh.* TO 'oaipmh'@'localhost';
+FLUSH PRIVILEGES;
+exit;
+
+p. Create backend (API) user $ADMIN_USER with password $ADMIN_PASSWORD
 
 p. The API will create this user itself, based on the information contained in the variables regal-api.admin-prefix, regal-api.admin-salt and regal-api.admin-hash in /etc/toscience/api/application.conf (./configure.sh will have put this information already there, based on the information you entered in editing variables.conf)
 
 p. * Create labels user "admin" with password $LABELS_PASSWORD
-* Create heritrix user "admin" with password $HERITRIX_PASSWORD
+
+bc.. mysql -u root
+CREATE USER 'admin'@'localhost' IDENTIFIED BY '$LABELS_PASSWORD';
+GRANT ALL ON etikett.* TO 'admin'@'localhost';
+FLUSH PRIVILEGES;
+exit;
 
 h2. Restart and apply all changes
 
