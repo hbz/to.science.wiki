@@ -90,6 +90,8 @@ cd bin
 p. Generate a new collection "wayback"
 
 bc.. cd /opt/pywb
+. Python3/bin/activate
+cd bin
 wb-manager init wayback
 
 p. Create multiple indexes for the different webcrawlers that you use (if applicable) in collection "wayback":
