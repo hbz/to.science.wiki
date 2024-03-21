@@ -46,7 +46,7 @@ WantedBy=multi-user.target
 
 p. We start pywb and enable the service. This will start pywb on reboot.
 
-systemctl start pywb.service
+bc .. systemctl start pywb.service
 systemctl enable pywb.service
 
 p. Go to http://localhost:8081 
