@@ -153,9 +153,10 @@ bc.. crontab -e
 
 h2. Apache-Konfiguration:
 
-p. On the main server (the one which runs the toscience applications) in /opt/toscience/conf/site.ssl.conf  in der Konfiguration von api.edoweb-test2.hbz-nrw.de 2 Weiterleitungen einfügen:
+p. On the main server (the one which runs the toscience applications),
+ in /opt/toscience/conf/site.ssl.conf  specify the name of your wayback server in two redirect statements. Usually, to.science.install's configure.sh on the main server has already done that for you:
 
-bc..    # weiter zur lastverteilten pywb
+bc..    # redirect to the load-balanced pywb:
     RewriteRule ^/wayback(.*) https://<YOUR_WAYBACK_SERVER>/lesesaal$1 [R=301,L]
     RewriteRule ^/weltweit(.*) https://<YOUR_WAYBACK_SERVER>/weltweit$1 [R=301,L]
 
