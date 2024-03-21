@@ -1,33 +1,33 @@
-<html><body>
-<!--StartFragment--><h1>F&uuml;r Test:&nbsp;</h1><h2>Aufsetzen einer pywb-Instanz auf dem Hauptrechner (edoweb-test2)</h2><p>Installation &auml;hnlich wie im <a href="https://service-wiki.hbz-nrw.de/pages/viewpage.action?pageId=28377094#AdminHandbuchRegal+Drupal-pywb">Service-wiki</a> beschrieben. Es wird wieder ein dedizierter Nutzer "wayback" mit Homeverzeichnis /opt/wayback angelegt. Die Installation der pywb erfolgt dann in diesen Verzeichnis, nicht direkt unter /opt. Das ist damit &auml;hnlich strukturiert, wie wir es f&uuml;r den <a class="confluence-link" href="https://dienst-wiki.hbz-nrw.de/display/EDO2/to.science+Verzeichnisstruktur" data-linked-resource-id="1353252892" data-linked-resource-version="11" data-linked-resource-type="page" data-linked-resource-default-alias="to.science Verzeichnisstruktur" data-base-url="https://dienst-wiki.hbz-nrw.de">Rest des to.science Zoos planen</a>.</p><p>Auf die Installation von uwsgi wird zun&auml;chst verzichtet, das hatte auf den produktiven waybacks Probleme gemacht. Das Port 8080 schon belegt ist, starten wir mit "-p 8081"</p>
-# useradd -d /opt/wayback -m wayback # su wayback $ cd $ mkdir pywb $ cd pywb $ python3 -m venv venv $ . venv/bin/activate $ pip install pywb $ wb-manager init lesesaal $ wb-manager init weltweit
---
+h1. Setup Python-Wayback Server
 
+h2. We set up Python Wayback on a dedicated server to replay the webarchives gathered with the toscience toolbox webgatherer.
 
-<p class="auto-cursor-target">sudo service apache2 reload</p></li></ol><p><br /></p><p><br /></p><p><br /></p><!--EndFragment-->
-</body>
-</html>Für Test: 
-Aufsetzen einer pywb-Instanz auf dem Hauptrechner (edoweb-test2)
+p. We install virtual Python3. Under SLES:
 
-Installation ähnlich wie im [Service-wiki](https://service-wiki.hbz-nrw.de/pages/viewpage.action?pageId=28377094#AdminHandbuchRegal+Drupal-pywb) beschrieben. Es wird wieder ein dedizierter Nutzer "wayback" mit Homeverzeichnis /opt/wayback angelegt. Die Installation der pywb erfolgt dann in diesen Verzeichnis, nicht direkt unter /opt. Das ist damit ähnlich strukturiert, wie wir es für den [Rest des to.science Zoos planen](https://dienst-wiki.hbz-nrw.de/display/EDO2/to.science+Verzeichnisstruktur).
+bc.. zypper install python3-virtualenv 
 
-Auf die Installation von uwsgi wird zunächst verzichtet, das hatte auf den produktiven waybacks Probleme gemacht. Das Port 8080 schon belegt ist, starten wir mit "-p 8081"
+p. We create a dedicated User "wayback" with home directory /opt/pywb. Then we install pywb, the Python Wayback Engine, in this directory.
+We start the server at port 8081.
 
-# useradd -d /opt/wayback -m wayback
-# su wayback
-$ cd
-$ mkdir pywb
-$ cd pywb
-$ python3 -m venv venv
-$ . venv/bin/activate
-$ pip install pywb
-$ wb-manager init lesesaal
-$ wb-manager init weltweit
+bc.. useradd -d /opt/pywb -m wayback
+su - wayback
+cd
+python3 -m venv venv
+. venv/bin/activate
+pip install pywb
 
+p. We generate two collections for pywb, one for restricted access and one for public acess:
 
+bc.. wb-manager init lesesaal
+wb-manager init weltweit
 
-Unit file:
+h2. Generate a unit file
 
+p. We create a service to start|stop|restart pywb on a SLES server
+
+bc.. sudo su
+cd /etc/systemd/system
+cat pywb.service
 [Unit]
 Description=PyWB Application
 After=network.target
@@ -44,10 +44,11 @@ RestartSec=10
 [Install]
 WantedBy=multi-user.target
 
-Starten
+p. We start pywb and enable the service. This will start pywb on reboot.
 
-# systemctl enable pywb.service
-# systemctl start pywb.service
+systemctl start pywb.service
+systemctl enable pywb.service
+
 
 Der Apache benötigt noch diverse module, um als loadbalancer zu funktionieren:
 
