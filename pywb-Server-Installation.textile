@@ -16,10 +16,6 @@ python3 -m venv venv
 . venv/bin/activate
 pip install pywb
 
-p. We generate two collections for pywb, one for restricted access and one for public acess:
-
-bc.. wb-manager init lesesaal
-wb-manager init weltweit
 
 h2. Generate a unit file
 
@@ -46,32 +42,110 @@ WantedBy=multi-user.target
 
 p. We start pywb and enable the service. This will start pywb on reboot.
 
-bc .. systemctl start pywb.service
+bc.. systemctl start pywb.service
 systemctl enable pywb.service
 
 p. Go to http://localhost:8081 
 
 h2. Create symbolic links
 
-p- Weiter hier: /opt/pywb/ks.install.txt  – Anlegen symbolischer Links zu den Basisverzeichnissen der WARC-Dateien in den einzelnen Sammlungen.
+p. The webarchives that toscience gathers on the main machine are stored on a mounted volume /data.
+This volume needs to be mounted also on the wayback server, so wayback can index these webarchives.
+Create symbolic links to the base directories of /data so wayback will find the webarchives on the wayback server:
+On the wayback server, do
+
+bc.. mkdir /opt/toscience
+cd /opt/toscience
+ln -s /data/cdn-data/
+ln -s /data/wpull-data/
+ln -s /data/heritrix-data/
+
 
 h2. Create pywb scripts
 
-p- Dann pywb-Skripte installieren :
+p. Install hbz pywb scripts. Those will import your webarchives into pywb.
 
 bc.. cd /opt/pywb
 git clone https://github.com/hbz/pywb.bin  bin
 
-p. Vorgehen nach dem README: [pywb.bin/README.md at master · hbz/pywb.bin (github.com)](https://github.com/hbz/pywb.bin/blob/master/README.md)
+h3. Initially add webarchives to python wayback's index and archive
 
-p. Erstaufbau der Indexe
+p. Initially index the complete available backlog of webarchives on your toscience server
 
-h2. Einrichten des crobjobs für den User wayback:
+h4. Collection "wayback"
 
-# m h  dom mon dow   Befehl
-# Indexierung neu geharvesteter Webschnitte (Python-Wayback)
+p. This is toscience's standard webarchive collection of material with restricted access.
+p. Generate the pywb collection "wayback":
+
+p. Remove existing collection "wayback" (if applicable)
+
+bc.. cd /opt/pywb
+. Python3/bin/activate
+cd bin
+./ks.remove_collection.sh wayback
+
+p. Generate a new collection "wayback"
+
+bc.. cd /opt/pywb
+wb-manager init wayback
+
+p. Create multiple indexes for the different webcrawlers that you use (if applicable) in collection "wayback":
+
+p. Create the first index:   index.cdxj  . It contains: wpull-data, cdn-data .
+
+bc..  mkdir /opt/pywb/logs
+cd /opt/pywb/bin
+./ks.index_wpull-data.sh wayback  >> /opt/pywb/logs/ks.index_wpull-data.log
+
+p. Create a second index:   index_htrx.cdxj . It contains: heritrix-data .
+
+bc.. cd /opt/pywb/bin
+./ks.index_heritrix-data.sh wayback  >> /opt/pywb/logs/ks.index_heritrix-data.log
+
+p. Create a third index:   index_wget.cdxj . It contains: wget-data .
+
+bc.. cd /opt/pywb/bin
+./ks.index_wget-data.sh wayback  >> /opt/pywb/logs/ks.index_wget-data.log
+
+h4. Collection "public"
+
+p. This is toscience's standard webarchive collection of material with public access.
+toscience doesn't copy the contents from "restricted" to "public" but just creates symbolic links in the public collection.
+
+p. Generate the pywb collection "public":
+
+p. Remove existing collection "public" (if applicable)
+
+bc.. cd /opt/pywb
+. Python3/bin/activate
+cd bin
+./ks.remove_collection.sh public
+
+p. Generate a new collection "public"
+
+bc.. cd /opt/pywb
+wb-manager init public
+
+p. Create one index in the public collection:   index.cdxj  . It contains: public-data, cdn-data .
+
+bc..  mkdir /opt/pywb/logs
+cd /opt/pywb/bin
+./ks.index_public-data.sh public  >> /opt/pywb/logs/ks.index_public-data.log
+
+
+h2. Create cronjob for automatic updates of wayback index
+
+p. We automatically update the indexes of the collections if new webarchives have been added or existing webarchives have been modified.
+Note: This procedure does *not* remove deletes webarchives from the index !
+
+bc.. ks.auto_add.sh >> /opt/pywb/logs/ks.auto_add_cron.log
+
+p. Install auto add as a cronjob on your wayback server:
+
+bc.. crontab -e
+# m h  dom mon dow   Command
+# Refresh index for newly harvested webarchives (Python Wayback)
 0 * * * * /opt/pywb/bin/ks.auto_add.sh >> /opt/pywb/logs/ks.auto_add_cron.log
-
 
 
 h2. Apache-Konfiguration:
