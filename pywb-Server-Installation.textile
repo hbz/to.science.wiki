@@ -162,6 +162,10 @@ bc..    # redirect to the load-balanced pywb:
 
 p. where <YOUR_SERVER_NAME> is the fully qualfied domain name of your wayback server.
 
-p. The host declaration of your new wayback server has already been created by to.science.install on the main server. It is here: /etc/apache2/vhosts.d/<YOUR_SERVER_NAME>.conf . Restart apache2 on the main server to activate redirection of the wayback links that toscience generates. This will redirect your wayback links to your new wayback server:
+p. The host declaration of your new wayback server has already been created by to.science.install on the main server. It is here: 
+
+bc.. /etc/apache2/vhosts.d/<YOUR_SERVER_NAME>.conf
+
+p. Restart apache2 on the main server to activate redirection of the wayback links that toscience generates. This will redirect your wayback links to your new wayback server:
 
 bc.. sudo service apache2 reload
