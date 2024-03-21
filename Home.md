@@ -10,6 +10,7 @@
 
 * [Backend Installation](https://github.com/hbz/to.science/wiki/Backend-Installation)
 * [Frontend Installation](https://github.com/hbz/to.science/wiki/Frontend-Installation)
+* [pywb Server Installation](https://github.com/hbz/to.science/wiki/pywb-Server-Installation)
 * [Apache Configuration](https://github.com/hbz/to.science/wiki/Apache-Configuration)
 * [OAI-PMH Installation](https://github.com/hbz/to.science/wiki/PROAI-Installation)
 * [DOI Configuration](https://github.com/hbz/to.science/wiki/DOI-Installation)
