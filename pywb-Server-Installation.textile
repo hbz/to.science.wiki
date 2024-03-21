@@ -157,8 +157,8 @@ p. On the main server (the one which runs the toscience applications),
  in /opt/toscience/conf/site.ssl.conf  specify the name of your wayback server in two redirect statements. Usually, to.science.install's configure.sh on the main server has already done that for you:
 
 bc..    # redirect to the load-balanced pywb:
-    RewriteRule ^/wayback(.*) https://<YOUR_WAYBACK_SERVER>/lesesaal$1 [R=301,L]
-    RewriteRule ^/weltweit(.*) https://<YOUR_WAYBACK_SERVER>/weltweit$1 [R=301,L]
+    RewriteRule ^/wayback(.*) https://<YOUR_WAYBACK_SERVER>/wayback$1 [R=301,L]
+    RewriteRule ^/public(.*) https://<YOUR_WAYBACK_SERVER>/public$1 [R=301,L]
 
 p. where <YOUR_SERVER_NAME> is the fully qualfied domain name of your wayback server.
 
