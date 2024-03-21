@@ -1,6 +1,6 @@
-h1. Setup Python-Wayback Server
+h1. Setup Python Wayback Server
 
-h2. We set up Python Wayback on a dedicated server to replay the webarchives gathered with the toscience toolbox webgatherer.
+h2. We set up Python Wayback Engine on a dedicated server to replay the webarchives gathered with the toscience webgatherer.
 
 p. We install virtual Python3. Under SLES:
 
