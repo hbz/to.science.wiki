@@ -79,6 +79,12 @@ bc..
  # tail -99f /var/log/apache2/access_log
  sudo  chkconfig -a apache2   #  to start apache2 already while system reboot
 
+p. Apache needs some more modules in order to serve as a load balancer:
+
+bc.. a2enmod slotmem_shm
+a2enmod lbmethod_bybusyness
+a2enmod proxy_balancer
+
 h3. Install php56-fpm
 
 p. (this belongs to the frontend installation)
