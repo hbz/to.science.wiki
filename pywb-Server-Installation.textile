@@ -83,15 +83,14 @@ p. Generate the pywb collection "wayback":
 p. Remove existing collection "wayback" (if applicable)
 
 bc.. cd /opt/pywb
-. Python3/bin/activate
+. venv/bin/activate
 cd bin
 ./ks.remove_collection.sh wayback
 
 p. Generate a new collection "wayback"
 
 bc.. cd /opt/pywb
-. Python3/bin/activate
-cd bin
+. venv/bin/activate
 wb-manager init wayback
 
 p. Create multiple indexes for the different webcrawlers that you use (if applicable) in collection "wayback":
@@ -122,7 +121,7 @@ p. Generate the pywb collection "public":
 p. Remove existing collection "public" (if applicable)
 
 bc.. cd /opt/pywb
-. Python3/bin/activate
+. venv/bin/activate
 cd bin
 ./ks.remove_collection.sh public
 
@@ -133,8 +132,7 @@ wb-manager init public
 
 p. Create one index in the public collection:   index.cdxj  . It contains: public-data, cdn-data .
 
-bc..  mkdir /opt/pywb/logs
-cd /opt/pywb/bin
+bc.. cd /opt/pywb/bin
 ./ks.index_public-data.sh public  >> /opt/pywb/logs/ks.index_public-data.log
 
 
