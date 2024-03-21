@@ -5,6 +5,7 @@ h2. We set up Python Wayback Engine on a dedicated server to replay the webarchi
 p. We install virtual Python3. Under SLES:
 
 bc.. zypper install python3-virtualenv 
+zypper install git
 
 p. We create a dedicated User "wayback" with home directory /opt/pywb. Then we install pywb, the Python Wayback Engine, in this directory.
 We start the server at port 8081.
