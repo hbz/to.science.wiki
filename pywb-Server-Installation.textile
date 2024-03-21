@@ -1,0 +1,89 @@
+h1. Setup Python-Wayback Server
+
+h2. We set up Python Wayback on a dedicated server to replay the webarchives gathered with the toscience toolbox webgatherer.
+
+p. We install virtual Python3. Under SLES:
+
+bc.. zypper install python3-virtualenv 
+
+p. We create a dedicated User "wayback" with home directory /opt/pywb. Then we install pywb, the Python Wayback Engine, in this directory.
+We start the server at port 8081.
+
+bc.. useradd -d /opt/pywb -m wayback
+su - wayback
+cd
+python3 -m venv venv
+. venv/bin/activate
+pip install pywb
+
+p. We generate two collections for pywb, one for restricted access and one for public acess:
+
+bc.. wb-manager init lesesaal
+wb-manager init weltweit
+
+h2. Generate a unit file
+
+p. We create a service to start|stop|restart pywb on a SLES server
+
+bc.. sudo su
+cd /etc/systemd/system
+cat pywb.service
+[Unit]
+Description=PyWB Application
+After=network.target
+
+[Service]
+User=wayback
+WorkingDirectory=/opt/pywb
+Environment="PATH=/opt/pywb/venv/bin"
+#ExecStart=/opt/pywb/Python3/bin/uwsgi --ini pywb.ini
+ExecStart=/opt/pywb/venv/bin/pywb -p 8081
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+
+p. We start pywb and enable the service. This will start pywb on reboot.
+
+systemctl start pywb.service
+systemctl enable pywb.service
+
+p. Go to http://localhost:8081 
+
+h2. Create symbolic links
+
+p- Weiter hier: /opt/pywb/ks.install.txt  – Anlegen symbolischer Links zu den Basisverzeichnissen der WARC-Dateien in den einzelnen Sammlungen.
+
+h2. Create pywb scripts
+
+p- Dann pywb-Skripte installieren :
+
+bc.. cd /opt/pywb
+git clone https://github.com/hbz/pywb.bin  bin
+
+p. Vorgehen nach dem README: [pywb.bin/README.md at master · hbz/pywb.bin (github.com)](https://github.com/hbz/pywb.bin/blob/master/README.md)
+
+p. Erstaufbau der Indexe
+
+h2. Einrichten des crobjobs für den User wayback:
+
+# m h  dom mon dow   Befehl
+# Indexierung neu geharvesteter Webschnitte (Python-Wayback)
+0 * * * * /opt/pywb/bin/ks.auto_add.sh >> /opt/pywb/logs/ks.auto_add_cron.log
+
+
+
+h2. Apache-Konfiguration:
+
+p. On the main server (the one which runs the toscience applications) in /opt/toscience/conf/site.ssl.conf  in der Konfiguration von api.edoweb-test2.hbz-nrw.de 2 Weiterleitungen einfügen:
+
+bc..    # weiter zur lastverteilten pywb
+    RewriteRule ^/wayback(.*) https://<YOUR_WAYBACK_SERVER>/lesesaal$1 [R=301,L]
+    RewriteRule ^/weltweit(.*) https://<YOUR_WAYBACK_SERVER>/weltweit$1 [R=301,L]
+
+p. where <YOUR_SERVER_NAME> is the fully qualfied domain name of your wayback server.
+
+p. The host declaration of your new wayback server has already been created by to.science.install on the main server. It is here: /etc/apache2/vhosts.d/<YOUR_SERVER_NAME>.conf . Restart apache2 on the main server to activate redirection of the wayback links that toscience generates. This will redirect your wayback links to your new wayback server:
+
+bc.. sudo service apache2 reload
