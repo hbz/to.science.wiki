@@ -98,8 +98,8 @@ h3. Configure Apache2 to work with the PHP56 FastCGI Process Manager (FPM)
 
 sudo zypper install apache2-event
 sudo zypper install apache2-mod_fcgid
-
-Deinstall: apache2-prefork, apache2-mod_php56
+sudo zypper remove apache2-prefork
+sudo zypper remove apache2-mod_php56
 
 vim /etc/sysconfig/apache2
 
@@ -110,21 +110,62 @@ p. Create a file mod_fcgid.conf
 Edit /etc/apache2/conf.d/mod_fcgid.conf
 Add the following content at the end:
 
-bc..    DirectoryIndex index.php
+bc..    <IfModule fcgid_module>
+
+    DirectoryIndex index.php
     <FilesMatch "\.php$">
         SetHandler "proxy:fcgi://127.0.0.1:10000/"
         #CGIPassAuth on
     </FilesMatch>
+    </IfModule>
 
 h3. Enable Modules and Restart Services
 
-sudo a2enmod proxy
+bc.. sudo a2enmod proxy
 sudo a2enmod proxy_fcgi
 sudo a2enmod setenvif
 sudo a2enmod fcgid
 
-sudo service php56-fpm restart
+sudo systemctl start mariadb
+
+sudo systemctl start php56-fpm
 
 sudo systemctl restart apache2
 
 sudo systemctl start mariadb
+
+h3. Test PHP5 and the apache configuration of PHP5
+
+h4. Let apache point to drupal
+
+p. In /etc/apache2/vhosts.d/ create a file site.conf or site.ssl.conf, if not yet present.
+   Add the following contents:
+
+bc.. <VirtualHost *:80>
+    ServerName localhost
+    ServerAlias localhost
+    ServerAdmin admin@localhost
+    DocumentRoot /opt/toscience/drupal
+
+    ErrorLog /var/log/apache2/localhost-error_log
+    CustomLog /var/log/apache2/localhost-access_log combined
+
+    <Directory "/">
+        Options FollowSymLinks
+        AllowOverride None
+    </Directory>
+
+    <Directory "/opt/toscience/drupal">
+        Options Indexes FollowSymLinks
+        AllowOverride All
+        RewriteCond %{REQUEST_URI} !^server_status
+        Require all granted
+    </Directory>
+
+</VirtualHost>
+
+p. Create a file /opt/toscience/drupal/info.php with the following content:
+
+bc.. <?php phpinfo();
+
+p. Point your browser to http://localhost/info.php . You should reach a page "PHP Version 5.6.40" with precise installation details.
