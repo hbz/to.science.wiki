@@ -153,8 +153,10 @@ exit;
 h2. Restart and apply all changes
 
 p. Finally
+   Load start scripts and restart all services
 
 bc.. sudo su
+systemctl daemon-reload
 ./restart-all.sh
 
 h2. *Ready ?!*
