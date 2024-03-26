@@ -88,8 +88,7 @@ a2enmod proxy_balancer
 
 h3. Install php56-fpm
 
-p. (this belongs to the frontend installation)
-"Install php56-fpm":https://github.com/hbz/to.science/wiki/Install-php56%E2%80%90fpm
+p. This is part of the "Frontend Installation Preparations":https://github.com/hbz/to.science/wiki/SLES%E2%80%9015%E2%80%90SP5%E2%80%90Frontend%E2%80%90Preparations
 
 h3. Install Redland Bindings for PHP56
 
