@@ -92,8 +92,7 @@ p. This is part of the "Frontend Installation Preparations":https://github.com/h
 
 h3. Install Redland Bindings for PHP56
 
-p. (this belongs to the frontend installation)
-...
+p. This is part of the "to.science.drupal Installation":https://github.com/hbz/to.science.drupal/blob/master/README.md
 
 h3. System configuration
 
