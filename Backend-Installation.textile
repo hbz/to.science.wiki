@@ -106,6 +106,20 @@ GRANT ALL ON fedora3.* TO '$FEDORA_USER'@'localhost';
 FLUSH PRIVILEGES;
 EXIT;
 
+p. Because of an error in fcrepo, one table has to be created manually:
+  Reference: "Workaround Fedora-Commons Error":https://gist.github.com/nomadicoder/8499586
+
+bc.. sudo su
+mysql -u $FEDORA_USER-p $FEDORA_PASSWORD
+use fedora3;
+CREATE TABLE fcrepoRebuildStatus (
+  rebuildDate bigint NOT NULL,
+  complete boolean NOT NULL,
+  UNIQUE KEY rebuildDate (rebuildDate),
+  PRIMARY KEY rebuildDate (rebuildDate)
+);
+exit;
+
 p. * Create mysql user "etikett" with password $MYSQL_LABELS_PASSWORD
 
 bc.. mysql -u root
