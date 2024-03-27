@@ -163,9 +163,9 @@ h2. *Ready ?!*
 
 p. Navigate to http://localhost:9000 
 
-Default Login: edoweb-admin:admin
+Default Login: toscience-admin:$ADMIN_PASSWORD
 
-The regal-api supports authentication via basic auth. By default the api is configured with a fake authentication that provides three levels of access by accepting logins for three different users: edoweb-admin, edoweb-editor and edoweb-reader. The api will accept any password for the three users. You can also login with a unknown guest user. 
+The regal-api supports authentication via basic auth. By default the api is configured with a fake authentication that provides three levels of access by accepting logins for three different users: toscience-admin, toscience-editor and toscience-reader. The api will accept the admin password for the three users. You can also login with an unknown guest user. 
 Each fake user represents a role. The admin role is allowed to do anything. The editor role is allowed to perform all operations on all objects but can not used the operations under /utils and some bulk operations. The reader is allowed to read all objects, even if they are set to "private". The reader is not allowed to perform modifications, creations or deletes. Am anonymous guest user is allowed to read only "public" data and metadata.
 
 
@@ -179,15 +179,23 @@ h2. Manual tests
 
 p. Create an object
 
-bc.. curl -i -uedoweb-admin:admin -XPUT localhost:9000/resource/test:1234 -d'{"contentType":"monograph","accessScheme":"public"}' -H'content-type:application/json'
+bc.. curl -i -utoscience-admin:$ADMIN_PASSWORD -XPUT localhost:9000/resource/$NAMESPACE:1234 -d'{"contentType":"monograph","accessScheme":"public"}' -H'content-type:application/json'
 
 p. Upload a test file
 
-bc.. curl -uedoweb-admin:admin -F"data=@$HOME/local/opt/regal/regal-install/test.pdf;type=application/pdf" -XPUT localhost:9000/resource/test:1234/data
+bc.. curl -utoscience-admin:$ADMIN_PASSWORD -F"data=@$HOME/git/to.science.install/test.pdf;type=application/pdf" -XPUT localhost:9000/resource/$NAMESPACE:1234/data
 
 p. Upload example metadata
 
-bc.. curl -i -uedoweb-admin:admin -XPUT http://localhost:9000/resource/test:1234/metadata --data-binary '@$HOME/local/opt/regal/regal-install/test.ntriple' -H "Content-Type:text/plain;charset=utf-8";echo
+bc.. curl -i -utoscience-admin:$ADMIN_PASSWORD -XPUT http://localhost:9000/resource/$NAMESPACE:1234/metadata --data-binary '@$HOME/git/to.science.install/test.ntriple' -H "Content-Type:text/plain;charset=utf-8";echo
+
+p. All three curls should should have been responded by an HTTP 200 OK.
+   Login in to fedora tomcat in your browser: http://localhost:8080   . Login = $FEDORA_USER, Password = $FEDORA_PASSWORD.
+   Navigate to the test object in your browser: http://localhost:8080/fedora/objects/$NAMESPACE:1234/ . Inspect datastreams and metadata.
+
+   Alternatively, log in to the toscience api in your browser: http://localhost:9000 . Login = toscience-admin, Password = $ADMIN_PASSWORD.
+   View the test object in toscience api's browser interface: http://localhost:9000/resource/$NAMESPACE:1234 . Download the test pdf.
+
 
 
 h1. Install additional components of to.science
