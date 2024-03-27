@@ -146,7 +146,6 @@ p. In /etc/apache2/vhosts.d/ create a file site.conf or site.ssl.conf, if not ye
 
 bc.. <VirtualHost *:80>
     ServerName localhost
-    ServerAlias localhost
     ServerAdmin admin@localhost
     DocumentRoot /opt/toscience/drupal
 
@@ -169,6 +168,10 @@ bc.. <VirtualHost *:80>
 
 p. Create a file /opt/toscience/drupal/info.php with the following content:
 
-bc.. <?php phpinfo();
+bc.. <?php phpinfo(); ?>
+
+p. Restart apache2
+
+bc.. systemctl restart apache2
 
 p. Point your browser to http://localhost/info.php . You should reach a page "PHP Version 5.6.40" with precise installation details.
