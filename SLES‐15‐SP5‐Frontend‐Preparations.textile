@@ -82,15 +82,15 @@ max_file_uploads = 20
 
 h3. Link to start script:
 
-cd  /etc/systemd/system/php-fpm.service
+cd  /etc/systemd/system/
 
 ln -s /usr/lib/systemd/system/php56-fpm.service
 
-ln -s /usr/lib/systemd/system/php56-fpm.service
-
-sudo systemctl enable --now php56-fpm
+sudo systemctl daemon-reload
 
 sudo systemctl start php56-fpm.service
+
+sudo systemctl enable --now php56-fpm
 
 Is the service listening to port 10000 ?
 ss -lnpt | grep 10000
@@ -107,7 +107,7 @@ vim /etc/sysconfig/apache2
 bc..   APACHE_MODULES="setenvif proxy  proxy_fcgi fcgid" # those must be included
    APACHE_MPM="event"
 
-p. Create a file mod_fcgid.conf
+p. Edit mod_fcgid.conf
 Edit /etc/apache2/conf.d/mod_fcgid.conf
 Add the following content at the end:
 
@@ -127,13 +127,15 @@ sudo a2enmod proxy_fcgi
 sudo a2enmod setenvif
 sudo a2enmod fcgid
 
-sudo systemctl start mariadb
+p. If not already running, start mariadb
 
-sudo systemctl start php56-fpm
+bc.. sudo systemctl start mariadb
+
+p. Restart services
+
+bc.. sudo systemctl restart php56-fpm
 
 sudo systemctl restart apache2
-
-sudo systemctl start mariadb
 
 h3. Test PHP5 and the apache configuration of PHP5
 
