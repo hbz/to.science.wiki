@@ -200,7 +200,7 @@ bc.. http://localhost:8080/fedora/objects/$NAMESPACE:1234/
 
 p. Inspect datastreams and metadata.
 
-   Alternatively, log in to the toscience api in your browser: 
+   Log in to the toscience api in your browser: 
 
 bc.. http://localhost:9000  .  Login = toscience-admin, Password = $ADMIN_PASSWORD
 
