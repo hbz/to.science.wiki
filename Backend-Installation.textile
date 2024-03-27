@@ -190,11 +190,25 @@ p. Upload example metadata
 bc.. curl -i -utoscience-admin:$ADMIN_PASSWORD -XPUT http://localhost:9000/resource/$NAMESPACE:1234/metadata --data-binary '@$HOME/git/to.science.install/test.ntriple' -H "Content-Type:text/plain;charset=utf-8";echo
 
 p. All three curls should should have been responded by an HTTP 200 OK.
-   Login in to fedora tomcat in your browser: http://localhost:8080   . Login = $FEDORA_USER, Password = $FEDORA_PASSWORD.
-   Navigate to the test object in your browser: http://localhost:8080/fedora/objects/$NAMESPACE:1234/ . Inspect datastreams and metadata.
+   Login in to fedora tomcat in your browser: 
 
-   Alternatively, log in to the toscience api in your browser: http://localhost:9000 . Login = toscience-admin, Password = $ADMIN_PASSWORD.
-   View the test object in toscience api's browser interface: http://localhost:9000/resource/$NAMESPACE:1234 . Download the test pdf.
+bc.. http://localhost:8080  .  Login = $FEDORA_USER, Password = $FEDORA_PASSWORD
+   
+p. Navigate to the test object in your browser: 
+
+bc.. http://localhost:8080/fedora/objects/$NAMESPACE:1234/ 
+
+p. Inspect datastreams and metadata.
+
+   Alternatively, log in to the toscience api in your browser: 
+
+bc.. http://localhost:9000  .  Login = toscience-admin, Password = $ADMIN_PASSWORD
+
+p. View the test object in toscience api's browser interface: 
+
+bc.. http://localhost:9000/resource/$NAMESPACE:1234
+
+p. Download the test pdf.
 
 
 
