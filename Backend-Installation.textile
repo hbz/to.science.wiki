@@ -79,6 +79,12 @@ h3. Install to.science.forms
 
 bc.. ./install-toscience-forms.sh
 
+h3. Install skos-lookup
+
+p. If you employ forms that use skos-lookup autocompletion, install skos-lookup
+
+bc.. ./install-skos-lookup.sh
+
 h2. Create Users
 
 p. Create Users with usernames and passwords as you have defined in to.science.install/variables.conf :
