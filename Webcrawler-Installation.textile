@@ -72,6 +72,7 @@ bc.. cd /opt/toscience/git/to.science.install
  cd /opt/toscience/heritrix
  ./heritrix-start.sh
 
-p. Enable SSL for heritrix in your webserver configuration.
+p. Enable SSL for heritrix in your webserver configuration (if you can't do so, allow for a security risk).
 
-Point your browser to https://&lt;myserver&gt;:8443/tools/heritrix
+p. Point your browser to https://&lt;myserver&gt;:8443/tools/heritrix
+   Log in to the heritrix engine administration UI with user "admin" and the $ADMIN_PASSWORD that you have specified in ~/git/to.science.install/variables.conf
