@@ -67,6 +67,10 @@ p. Run a second copy script as super user
 bc.. sudo su
 ./sudo-copy-config.sh
 
+bc.. cd /opt/toscience/conf
+ln -s /opt/toscience/git/to.science.install/variables.conf
+cd /opt/toscience/git/to.science.install
+
 h3. Install to.science.api
 
 bc.. ./install-toscience-api.sh
