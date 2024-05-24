@@ -23,6 +23,12 @@ CREATE USER drupal IDENTIFIED BY 'admin'; # Choose a safer password
 GRANT ALL ON drupal.* TO 'drupal'@'localhost' IDENTIFIED BY 'admin';
 FLUSH PRIVILEGES;
 
+Replace in Line 7 of /opt/toscience/drupal/.htaccess 
+bc.. 7c7
+<   Order allow,deny
+---
+>   Require all granted
+
 p. Change settings.php to respect the database and the user for Drupal:
 
 vim /opt/toscience/drupal/sites/default/settings.php
@@ -42,12 +48,6 @@ bc.. $databases = array (
     ),
   ),
 );
-
-Replace in Line 7 of /opt/toscience/drupal/.htaccess 
-bc.. 7c7
-<   Order allow,deny
----
->   Require all granted
 
 p. *Install*
 Browse to Drupal http://localhost and select *"Minimal Installation"*. Navigate to the frontpage.
