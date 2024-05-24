@@ -23,7 +23,8 @@ CREATE USER drupal IDENTIFIED BY 'admin'; # Choose a safer password
 GRANT ALL ON drupal.* TO 'drupal'@'localhost' IDENTIFIED BY 'admin';
 FLUSH PRIVILEGES;
 
-Replace in Line 7 of /opt/toscience/drupal/.htaccess 
+p. Replace in Line 7 of /opt/toscience/drupal/.htaccess 
+
 bc.. 7c7
 <   Order allow,deny
 ---
