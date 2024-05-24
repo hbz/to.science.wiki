@@ -52,11 +52,16 @@ bc.. $databases = array (
 
 p. *Install*
 Browse to Drupal http://localhost/install.php and select *"Minimal Installation"*. Navigate to the frontpage.
+Installiere deutsche Sprachdatei ~/drupal/profiles/minimal/translations/drupal-7.94.de.po .
+Achtung, Support für Drupal 7 endet am 05. Januar 2025. Man soll nach Drupal 10 migrieren.
+E-Mail-Adresse der Website: toscience@hbz-nrw.de
+Benutzerkonto für die Wartung der Website: admin
+Passwort für Frontend-Admin-User wählen!
 
-p. Secure
+p. Installation Absichern
 
-bc.. chmod 755 ~/local/opt/regal/drupal/sites/default
-chmod 755 ~/local/opt/regal/drupal/sites/default/settings.php
+bc.. chmod 755 ~/drupal/sites/default
+chmod 755 ~/drupal/sites/default/settings.php
 
 h1. Install to.science.drupal
 
