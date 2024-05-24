@@ -50,6 +50,12 @@ bc.. $databases = array (
   ),
 );
 
+p. Check permissions
+
+In order to upload files from Drupal do
+
+bc.. sudo su; chown wwwrun:wwwrun ~/drupal/sites/default/files/
+
 p. *Install*
 Browse to Drupal http://localhost/install.php and select *"Minimal Installation"*. Navigate to the frontpage.
 Installiere deutsche Sprachdatei ~/drupal/profiles/minimal/translations/drupal-7.94.de.po .
