@@ -17,7 +17,7 @@ bc.. chmod a+w ~/drupal/sites/default
 cp ~/drupal/sites/default/default.settings.php  ~/drupal/sites/default/settings.php
 chmod a+w ~/drupal/sites/default/settings.php
 
-bc..  mysql -u root -p
+bc.. mysql -u root -p
 CREATE DATABASE drupal;
 CREATE USER drupal IDENTIFIED BY 'admin'; # Choose a safer password
 GRANT ALL ON drupal.* TO 'drupal'@'localhost' IDENTIFIED BY 'admin';
@@ -42,6 +42,12 @@ bc.. $databases = array (
     ),
   ),
 );
+
+Replace in Line 7 of /opt/toscience/drupal/.htaccess 
+bc.. 7c7
+<   Order allow,deny
+---
+>   Require all granted
 
 p. *Install*
 Browse to Drupal http://localhost and select *"Minimal Installation"*. Navigate to the frontpage.
