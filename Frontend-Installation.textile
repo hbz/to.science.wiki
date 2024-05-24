@@ -51,7 +51,7 @@ bc.. $databases = array (
 );
 
 p. *Install*
-Browse to Drupal http://localhost and select *"Minimal Installation"*. Navigate to the frontpage.
+Browse to Drupal http://localhost/install.php and select *"Minimal Installation"*. Navigate to the frontpage.
 
 p. Secure
 
