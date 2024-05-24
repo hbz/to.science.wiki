@@ -5,24 +5,17 @@ h1. Install Drupal
 
 p. Download
 
-bc.. wget http://ftp-origin.drupal.org/files/projects/drupal-7.36.tar.gz
+bc.. cd /opt/toscience
+wget http://ftp-origin.drupal.org/files/projects/drupal-7.36.tar.gz
 tar xzf drupal-7.36.tar.gz
-mv drupal-7.36 ~/local/opt/regal
-ln -s ~/local/opt/regal/drupal-7.36 ~/local/opt/regal/drupal
+rm drupal-7.36.tar.gz
+ln -s drupal-7.36 drupal
 
 p. Configure
 
-bc.. chmod a+w ~/local/opt/regal/drupal/sites/default
-cp ~/local/opt/regal/drupal/sites/default/default.settings.php  ~/local/opt/regal/drupal/sites/default/settings.php
-chmod a+w ~/local/opt/regal/drupal/sites/default/settings.php
-
-p. The default limit for the fileupload is just 2MB, which is way to low. We need to adjust it in /etc/php5/apache2/php.ini and /etc/php5/fpm/php.ini .
-
-bc.. ; Maximum allowed size for uploaded files.
-; http://php.net/post-max-size
-post_max_size = 2048M
-; http://php.net/upload-max-filesize
-upload_max_filesize = 2048M
+bc.. chmod a+w ~/drupal/sites/default
+cp ~/drupal/sites/default/default.settings.php  ~/drupal/sites/default/settings.php
+chmod a+w ~/drupal/sites/default/settings.php
 
 bc..  mysql -u root -p
 CREATE DATABASE drupal;
