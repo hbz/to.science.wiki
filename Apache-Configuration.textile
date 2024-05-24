@@ -21,6 +21,11 @@ p. or with ssl
 bc.. sudo ln -s ~/opt/local/regal/conf/site.ssl.conf /etc/apache2/sites-enabled
 sudo service apache2 restart
 
+p. Configure static pages
+
+In site.ssl.conf, the document root for your api has been set to /opt/toscience/var/html .
+Create that directory and provide a file Identify.xml there. Provide any static content in a subfolder static/ there: stylesheets, locale etc.
+
 
 p. If you use the ssl configuration you should define a "NameVirtualHost *:443" in your ports.conf (ubuntu)
 
