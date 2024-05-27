@@ -50,6 +50,11 @@ bc.. $databases = array (
   ),
 );
 
+p. Add public images, stylesheets, javascripts etc. from to.science.api:
+
+bc.. cd ~/drupal
+ln -s ~/git/to.science.api/public/
+
 p. Check permissions
 
 In order to upload files from Drupal do
