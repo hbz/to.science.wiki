@@ -122,7 +122,8 @@ bc..    <IfModule fcgid_module>
 
 h3. Enable Modules and Restart Services
 
-bc.. sudo a2enmod proxy
+bc.. sudo a2enmod proxy_http
+sudo a2enmod proxy
 sudo a2enmod proxy_fcgi
 sudo a2enmod setenvif
 sudo a2enmod fcgid
