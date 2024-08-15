@@ -55,7 +55,7 @@ bc.. sudo su
 chown toscience:users /opt
 ln -s $JAVA_HOME /opt/jdk
 
-p. Install mariadb with yast2 (instead of mysql-server).      
+p. Install mariadb with yast2.      
 
 bc.. systemctl enable mariadb.service
 rcmysql start  
