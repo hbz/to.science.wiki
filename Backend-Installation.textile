@@ -158,7 +158,7 @@ p. The API will create this user itself, based on the information contained in t
 p. * Create labels user "admin" with password $LABELS_PASSWORD
 
 bc.. mysql -u root -p$MYSQL_PASSWORD
-CREATE USER 'admin'@'localhost' IDENTIFIED BY '$LABELS_PASSWORD';
+ALTER USER 'admin'@'localhost' IDENTIFIED BY '$LABELS_PASSWORD';
 GRANT ALL ON etikett.* TO 'admin'@'localhost';
 FLUSH PRIVILEGES;
 exit;
