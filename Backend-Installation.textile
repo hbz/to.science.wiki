@@ -32,6 +32,7 @@ p. This will install all required software components.
 bc.. sudo su
 ./install-elasticsearch.sh
 ./install-tomcat.sh
+./install-fail2ban.sh
 ctrl-D # become toscience again
 ./install-fedora.sh 
 ./install-heritrix.sh
@@ -171,6 +172,8 @@ p. Finally
 bc.. sudo su
 systemctl daemon-reload
 ./restart-all.sh
+
+p. The Frontend services apache2 and php56-fpm will only start up after the frontend has been installed. The is described in "Frontend Installation":https://github.com/hbz/to.science/wiki/Frontend-Installation .
 
 h2. *Ready ?!*
 
