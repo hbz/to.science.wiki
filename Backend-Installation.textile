@@ -103,7 +103,7 @@ exit;
 
 * Create mysql user "toscience" with password $PASSWORD
 
-bc..  sudo su; mysql -u root
+bc..  sudo su; mysql -u root -p$MYSQL_PASSWORD
 CREATE DATABASE regal_api;
 CREATE\|ALTER USER 'toscience'@'localhost' IDENTIFIED BY '$PASSWORD';
 GRANT ALL ON regal_api.* TO 'toscience'@'localhost';
@@ -112,7 +112,7 @@ EXIT;
 
 p. * Create mysql user $FEDORA_USER with password $FEDORA_PASSWORD
 
-bc.. sudo su; mysql -u root
+bc.. sudo su; mysql -u root -p$MYSQL_PASSWORD
 CREATE DATABASE fedora3 DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_general_ci;
 CREATE\|ALTER USER '$FEDORA_USER'@'localhost' IDENTIFIED BY '$FEDORA_PASSWORD';
 GRANT ALL ON fedora3.* TO '$FEDORA_USER'@'localhost';
@@ -135,7 +135,7 @@ exit;
 
 p. * Create mysql user "etikett" with password $MYSQL_LABELS_PASSWORD
 
-bc.. mysql -u root
+bc.. mysql -u root -p$MYSQL_PASSWORD
 CREATE DATABASE etikett  DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_general_ci;
 CREATE USER 'etikett'@'localhost' IDENTIFIED BY '$MYSQL_LABELS_PASSWORD';
 GRANT ALL ON etikett.* TO 'etikett'@'localhost';
@@ -144,7 +144,7 @@ exit;
 
 p. Create mysql user "oaipmh" with password $MYSQL_OAI_PASSWORD
 
-bc.. mysql -u root
+bc.. mysql -u root -p$MYSQL_PASSWORD
 CREATE DATABASE oaipmh DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_general_ci;
 CREATE USER 'oaipmh'@'localhost' IDENTIFIED BY '$MYSQL_OAI_PASSWORD';
 GRANT ALL ON oaipmh.* TO 'oaipmh'@'localhost';
@@ -157,7 +157,7 @@ p. The API will create this user itself, based on the information contained in t
 
 p. * Create labels user "admin" with password $LABELS_PASSWORD
 
-bc.. mysql -u root
+bc.. mysql -u root -p$MYSQL_PASSWORD
 CREATE USER 'admin'@'localhost' IDENTIFIED BY '$LABELS_PASSWORD';
 GRANT ALL ON etikett.* TO 'admin'@'localhost';
 FLUSH PRIVILEGES;
