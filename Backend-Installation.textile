@@ -170,6 +170,9 @@ p. Finally
    Load start scripts and restart all services
 
 bc.. sudo su
+# disable apparmor to avoid mysql connection failure
+systemctl stop apparmor
+systemctl disable apparmor
 systemctl daemon-reload
 ./restart-all.sh
 
