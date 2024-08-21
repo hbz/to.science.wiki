@@ -36,8 +36,10 @@ bc.. diff php-fpm.conf.default php-fpm.conf
 176a179,180
 > listen.owner = wwwrun
 > listen.group = wwwrun
-230a235
-> ;pm = static
+230c235
+< ;pm = statuc
+---
+> pm = dynamic
 241c246
 < pm.max_children = 5
 ---
