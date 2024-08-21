@@ -82,11 +82,11 @@ post_max_size = 1024M
 upload_max_filesize = 2048M
 max_file_uploads = 20
 
-h3. Link to start script:
+h3. Install start script:
 
-cd  /etc/systemd/system/
+cd /etc/systemd/system
 
-ln -s /usr/lib/systemd/system/php56-fpm.service
+mv /usr/lib/systemd/system/php56-fpm.service .
 
 sudo systemctl daemon-reload
 
