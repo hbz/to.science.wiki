@@ -76,7 +76,7 @@ Change protocol to SSL HTTPS:
 bc.. edit /etc/sysconfig/apache2
 APACHE_SERVER_FLAGS="SSL HTTP2"                                                                                 
 
-Install Apache Modules:
+p. Install Apache Modules:
 
 bc.. 
  sudo a2enmod proxy proxy_mod proxy_http rewrite mod_access_compat proxy_http mpm_event http2 proxy_fcgi setenvif
