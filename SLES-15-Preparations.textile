@@ -70,7 +70,11 @@ max_allowed_packet  = 16M
 
 h3. Install apache2
 
-Install apache2 with yast2.                                                                                  
+Install apache2 with yast2.  
+Change protocol to SSL HTTPS:
+
+bc.. edit /etc/sysconfig/apache2
+APACHE_SERVER_FLAGS="SSL HTTP2"                                                                                 
 
 Install Apache Modules:
 
