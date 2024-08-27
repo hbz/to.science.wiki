@@ -55,7 +55,17 @@ bc.. sudo su
 chown toscience:users /opt
 ln -s $JAVA_HOME /opt/jdk
 
-p. Install mariadb with yast2.      
+p. Install mariadb with yast2.  
+
+h4. Install the mysql connector for java
+
+p. To establish connect to the database from a Java application, find out the applicable version of the mysql connector for the installed versions of java and mariadb. For a standard installation of mariadb and java installed as above on a SLES 15.6 server, the version is mysql-connector-j-9.0.0.jar.
+
+p. For connection of fedora to the database, download this connector from the internet and install it in
+
+bc.. /opt/toscience/fedora/tomcat/webapps/fedora/WEB-INF/lib/mysql-connector-j-9.0.0.jar .
+
+p. Install the connector also for the connection of the other java based apps to the database.
 
 bc.. systemctl enable mariadb.service
 rcmysql start  
