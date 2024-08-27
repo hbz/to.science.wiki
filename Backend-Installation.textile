@@ -38,6 +38,10 @@ ctrl-D # become toscience again
 ./install-heritrix.sh
 ./install-play.sh
 
+h3. Install 
+
+p. The connector can be downloaded here : "mysql-connector-j-9.0.0.tar.gz":https://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-j-9.0.0.tar.gz . 
+
 h2. Configure components
 
 p. Create local resource dirs
