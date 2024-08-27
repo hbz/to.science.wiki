@@ -59,7 +59,8 @@ p. Check permissions
 
 In order to upload files from Drupal do
 
-bc.. sudo su; chown wwwrun:wwwrun ~/drupal/sites/default/files/
+bc.. mkdir ~/drupal/sites/default/files
+sudo su; chown wwwrun:wwwrun /opt/toscience/drupal/sites/default/files/
 
 p. *Install*
 Browse to Drupal http://localhost/install.php and select *"Minimal Installation"*. Navigate to the frontpage.
