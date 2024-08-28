@@ -34,6 +34,7 @@ mkdir /opt/toscience/oaipmh/sessions
 h3. Prepare toscience
 
 bc.. curl -XPOST -utoscience-admin localhost:9000/utils/initContentModels?namespace=""
+
 p. This enables the right disseminators in fedora
 
 h3. Build oai-pmh.war
