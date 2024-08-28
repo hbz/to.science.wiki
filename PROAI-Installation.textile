@@ -25,7 +25,7 @@ bc.. editor /opt/toscience/conf/proai.properties
 cp /opt/toscience/conf/proai.properties /opt/toscience/git/to.science.oaiprovider/src/config
 editor /opt/toscience/conf/Identify.xml
 # copy Identify to your html root e.g. /drupal
-cp /opt/tosciene/conf/Identify.xml /opt/toscience/drupal
+cp /opt/toscience/conf/Identify.xml /opt/toscience/drupal
 # create local dirs for oai cache and sessions
 mkdir /opt/toscience/oaipmh
 mkdir /opt/toscience/oaipmh/cache
