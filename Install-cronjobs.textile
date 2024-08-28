@@ -31,6 +31,8 @@ crontab -e
 bc.. # m h  dom mon dow   command
 # Update Metadata (lobdify & enrich)
 0 5 * * 6 /opt/toscience/bin/updateAll.sh > /dev/null
+30 22 * * * /opt/toscience/bin/turnOnOaiPmhPolling.sh
+45 5 * * * /opt/toscience/bin/turnOffOaiPmhPolling.sh
 # Anonymize local apache logs
 0 1 * * * /opt/toscience/bin/depersonalize-apache-logs.sh > /dev/null
 # Load apache logs of the previous day into the local piwik instance
