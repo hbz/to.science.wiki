@@ -4,8 +4,8 @@ h3. Create Database
 
 bc.. mysql -u root -p
 CREATE DATABASE oaipmh;
-CREATE USER 'oaipmh'@'localhost' IDENTIFIED BY 'oaipmhpwd';
-SET PASSWORD FOR 'oaipmh'@'localhost' = PASSWORD('oaipmhpwd');
+CREATE USER 'oaipmh'@'localhost' IDENTIFIED BY '$MYSQL_OAI_PASSWORD';
+SET PASSWORD FOR 'oaipmh'@'localhost' = PASSWORD('$MYSQL_OAI_PASSWORD');
 GRANT SELECT,INSERT,UPDATE,DELETE,CREATE,DROP ON oaipmh.* TO 'oaipmh'@'localhost';
 
 h3. Download Proai
