@@ -6,10 +6,10 @@ h1. Install Drupal
 p. Download
 
 bc.. cd /opt/toscience
-wget http://ftp-origin.drupal.org/files/projects/drupal-7.36.tar.gz
-tar xzf drupal-7.36.tar.gz
-rm drupal-7.36.tar.gz
-ln -s drupal-7.36 drupal
+wget http://ftp-origin.drupal.org/files/projects/drupal-7.XX.tar.gz
+tar xzf drupal-7.XX.tar.gz
+rm drupal-7.XX.tar.gz
+ln -s drupal-7.XX drupal
 
 p. Configure
 
