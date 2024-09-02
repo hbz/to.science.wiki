@@ -167,18 +167,27 @@ bc.. mysql -u root -p drupal < drupal-`date`.sql
 p. 2. Download the latest release of your current Drupal version.
     Extract the [tar ball or zip] Drupal package.
     
-bc.. curl http//ftp.drupal.org/files/projects/drupal-7.26.tar.gz |tar xz
+bc.. curl http//ftp.drupal.org/files/projects/drupal-7.101.tar.gz |tar xz
     
-p. 3. Set your site on maintenance mode http://www.ostraining.com/blog/drupal/how-to-put-drupal-7-in-maintenance-mode/
+p. 3. Set your site on maintenance mode at http://localhost/admin/config/development/maintenance . For more information read "how-to-put-drupal-7-in-maintenance-mode/":http://www.ostraining.com/blog/drupal/how-to-put-drupal-7-in-maintenance-mode/ .
 
 4. Delete all the files & folders inside your original Drupal instance except for /sites folder and any custom files you added elsewhere.
 Copy all the folders and files except /sites from inside the extracted Drupal package [tar ball or zip package] into your original Drupal instance. If the update release includes changes to settings.php replace old settings.php in .../sites/default/ with the new one, and edit site-specific entries (eg database name, user, and password) If you modified files such as .htaccess or robots.txt re-apply those changes to the new files. 
 
-bc.. mv drupal-7.26 ~/opt/regal
-rm -rf ~/local/opt/regal/drupal-7.26/sites
-cp -r ~/local/opt/regal/drupal/sites ~/local/opt/regal/drupal-7.26/
+bc.. mv drupal-7.101 ~/opt/regal
+rm -rf ~/local/opt/regal/drupal-7.101/sites
+cp -r ~/local/opt/regal/drupal/sites ~/local/opt/regal/drupal-7.101/
 rm  ~/local/opt/regal/drupal
-ln -s ~/local/opt/regal/drupal-7.26/ ~/local/opt/regal/drupal
+ln -s ~/local/opt/regal/drupal-7.101/ ~/local/opt/regal/drupal
+
+bc.. cd ~/drupal
+ln -s /opt/toscience/git/to.science.api/public
+
+p. Make sure there is a file
+
+bc.. drupal/profiles/minimal/translations/drupal-7.101.de.po
+
+p. Copy it from another toscience instance, if not present.
 
 p. 5. Login to your site as administrator or as user no 1
 
