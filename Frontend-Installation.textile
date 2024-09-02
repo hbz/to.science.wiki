@@ -5,11 +5,13 @@ h1. Install Drupal
 
 p. Download
 
+p. Choose version of Drupal. Currently, choose drupal-7.101 for SLES 15.6
+
 bc.. cd /opt/toscience
-wget http://ftp-origin.drupal.org/files/projects/drupal-7.XX.tar.gz
-tar xzf drupal-7.XX.tar.gz
-rm drupal-7.XX.tar.gz
-ln -s drupal-7.XX drupal
+wget http://ftp-origin.drupal.org/files/projects/drupal-7.101.tar.gz
+tar xzf drupal-7.101.tar.gz
+rm drupal-7.101.tar.gz
+ln -s drupal-7.101 drupal
 
 p. Configure
 
@@ -61,6 +63,17 @@ In order to upload files from Drupal do
 
 bc.. mkdir ~/drupal/sites/default/files
 sudo su; chown wwwrun:wwwrun /opt/toscience/drupal/sites/default/files/
+mkdir ~/drupal/sites/default/files/languages
+chown wwwrun:wwwrun ~/drupal/sites/default/files/languages
+
+p. Save the configuration. The edit it again and choose "Private local files served by Drupal." as the default download method. Save the configuration again. 
+
+p. Create a private file system path and use it for the default file download:
+
+bc.. mkdir /opt/toscience/private
+sudo su
+chown wwwrun:wwwrun /opt/toscience/private
+chmod 755 /opt/toscience/private
 
 p. *Install*
 Browse to Drupal http://localhost/install.php and select *"Minimal Installation"*. Navigate to the frontpage.
