@@ -183,7 +183,7 @@ ln -s ~/local/opt/regal/drupal-7.101/ ~/local/opt/regal/drupal
 bc.. cd ~/drupal
 ln -s /opt/toscience/git/to.science.api/public
 
-p. Make sure there is a file
+p. Make sure there is a file (in your appropriate language)
 
 bc.. drupal/profiles/minimal/translations/drupal-7.101.de.po
 
