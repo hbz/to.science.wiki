@@ -193,7 +193,9 @@ p. 5. Login to your site as administrator or as user no 1
 
 6. Run update.php by navigating to http://localhost/update.php
 
-7. Follow the process to update your Drupal instance
+7. Follow the process to update your Drupal instance.
+   If there occur errors, get more details about them here: https://localhost/?q=admin/reports/dblog .
+   Remedy the errors.
 
 8. Disable maintenance mode
 
