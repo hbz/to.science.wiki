@@ -64,16 +64,25 @@ In order to upload files from Drupal do
 bc.. mkdir ~/drupal/sites/default/files
 sudo su; chown wwwrun:wwwrun /opt/toscience/drupal/sites/default/files/
 mkdir ~/drupal/sites/default/files/languages
-chown wwwrun:wwwrun ~/drupal/sites/default/files/languages
+chown wwwrun:wwwrun ~/drupal/sites/default/files/languages 
 
-p. Save the configuration. The edit it again and choose "Private local files served by Drupal." as the default download method. Save the configuration again. 
-
-p. Create a private file system path and use it for the default file download:
+p. Create a private file system path
 
 bc.. mkdir /opt/toscience/private
 sudo su
 chown wwwrun:wwwrun /opt/toscience/private
 chmod 755 /opt/toscience/private
+
+p. Navigate to http://localhost/admin/config/media/file-system and choose
+
+bc.. Private file system path = /opt/toscience/private
+
+p. Save the configuration. Then edit it again and choose
+
+bc..  Default download method = "Private local files served by Drupal."
+
+p. Save the configuration again.
+
 
 p. *Install*
 Browse to Drupal http://localhost/install.php and select *"Minimal Installation"*. Navigate to the frontpage.
