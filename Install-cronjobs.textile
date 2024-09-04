@@ -35,6 +35,8 @@ h3. Install additional Perl modules
 
 Install the WWW::Curl module. This is needed to run get_pids.pl as a part of updateAll.sh
 
+Install libcurl-devel with YaST2. Then do
+
 bc.. sudo su
 cpan WWW::Curl
 
