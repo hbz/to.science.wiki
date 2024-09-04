@@ -22,6 +22,22 @@ bc.. cd /opt/toscience/
 
 p.  The latter command line adds the link to the global configuration file of to.science. The configuration file is needed by almost all scripts to run.
  
+h2. Install additional Software
+
+p. The scripts need additional software components to run.
+
+h3. Install parallel
+
+This is needed to run several update scripts, including indexAll.sh, lobidifyAll.sh and updateAll.sh .
+Create a new software repository in YaST2 with the URL https://download.opensuse.org/repositories/home:/tange/SLE_15_SP1_Backports  as "tange's Home Project". Install "parallel - a command line tool to execute jobs in parallel" with YaST2.
+
+h3. Install additional Perl modules
+
+Install the WWW::Curl module. This is needed to run get_pids.pl as a part of updateAll.sh
+
+bc.. sudo su
+cpan WWW::Curl
+
 h2. Install cronjobs for to.science
 
 p. Install basic cronjobs for a toscience instance that has webcrawling facilities:
