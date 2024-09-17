@@ -46,9 +46,7 @@ bc.. zypper in jq
 
 h2. Install cronjobs for to.science
 
-p. Install basic cronjobs for a toscience instance that has webcrawling facilities:
-
-Initialize backup jobs
+h3. Initialize backup jobs
 
 bc.. mkdir ~/backup
 mkdir ~/backup/mysql
@@ -61,9 +59,23 @@ backup-db.sh --init
 source variables.conf
 curl -XPUT $ELASTICSEARCH/_snapshot/my_backup -d'{"type":"fs","settings":{"compress":true,"location":"/opt/toscience/backup/elasticsearch"}}}'
 
+h3. Initilaite apache log depersonalization
+
 p. Create dir for apachelogs backup (for depersonalization)
 
 bc.. mkdir ~/apachelog.bck
+
+p. Add user toscience and user root to group adm. 
+Make /var/log/apache2 writeable for group adm:
+
+bc.. chown root:adm /var/log/apache2
+chmod 770 /var/log/apache2
+ls -ld /var/log/apache2
+drwxrwx--- 2 root adm 53248 Sep 17 16:21 /var/log/apache2
+
+h3. Install basic cronjobs
+
+p. Install basic cronjobs for a toscience instance that has webcrawling facilities:
 
 p. Edit crontab : crontab -e
 
