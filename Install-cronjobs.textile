@@ -50,7 +50,7 @@ p. Install basic cronjobs for a toscience instance that has webcrawling faciliti
 
 Initialize backup jobs
 
-bc .. mkdir ~/backup
+bc.. mkdir ~/backup
 mkdir ~/backup/mysql
 mkdir ~/backup/elasticsearch
 sudo su
