@@ -40,11 +40,28 @@ Install libcurl-devel with YaST2. Then do
 bc.. sudo su
 cpan WWW::Curl
 
+h3. Install jq
+
+bc.. zypper in jq
+
 h2. Install cronjobs for to.science
 
 p. Install basic cronjobs for a toscience instance that has webcrawling facilities:
 
-crontab -e
+Initialize backup jobs
+
+bc .. mkdir ~/backup
+mkdir ~/backup/mysql
+mkdir ~/backup/elasticsearch
+sudo su
+chown -R elasticsearch /opt/toscience/backup/elasticsearch
+ctrl^D  # become toscience again
+cd ~/bin
+backup-db.sh --init
+source variables.conf
+curl -XPUT $ELASTICSEARCH/_snapshot/my_backup -d'{"type":"fs","settings":{"compress":true,"location":"/opt/toscience/backup/elasticsearch"}}}'
+
+p. Edit crontab : crontab -e
 
 bc.. # m h  dom mon dow   command
 # Update Metadata (lobdify & enrich)
