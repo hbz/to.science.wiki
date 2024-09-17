@@ -61,6 +61,10 @@ backup-db.sh --init
 source variables.conf
 curl -XPUT $ELASTICSEARCH/_snapshot/my_backup -d'{"type":"fs","settings":{"compress":true,"location":"/opt/toscience/backup/elasticsearch"}}}'
 
+p. Create dir for apachelogs backup (for depersonalization)
+
+bc.. mkdir ~/apachelog.bck
+
 p. Edit crontab : crontab -e
 
 bc.. # m h  dom mon dow   command
