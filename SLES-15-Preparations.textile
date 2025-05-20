@@ -37,12 +37,12 @@ Then install java-1_8_0-openjdk-devel with YaST2.
 
 p. This will also install java-1_8_0-openjdk and java-1_8_0-openjdk-headless
 
-Deinstall Java 17, or whatever is your currently installed Java version - if not 8 -, with yast.
+Deinstall Java 21, or whatever is your currently installed Java version - if not 8 -, with yast.
 
 bc.. java -version
-openjdk version "1.8.0_392"
-OpenJDK Runtime Environment (IcedTea 3.29.0) (build 1.8.0_392-b08 suse-150000.3.85.1-x86_64)
-OpenJDK 64-Bit Server VM (build 25.392-b08, mixed mode)
+openjdk version "1.8.0_452"
+OpenJDK Runtime Environment (IcedTea 3.35.0) (build 1.8.0_452-b09 suse-150000.3.106.1-x86_64)
+OpenJDK 64-Bit Server VM (build 25.452-b09, mixed mode)
 
 bc.. sudo su
 chown toscience:users /opt
@@ -63,7 +63,9 @@ max_allowed_packet  = 16M
 
 h3. Install apache2
 
-Install apache2 with yast2.  
+Install apache2 with yast2.
+Chosse to install apache2-event and apache2-mod_fcgid instead of apache2-prefork.
+  
 Change protocol to SSL HTTPS:
 
 bc.. edit /etc/sysconfig/apache2
