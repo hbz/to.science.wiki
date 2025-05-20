@@ -38,19 +38,6 @@ ctrl-D # become toscience again
 ./install-heritrix.sh
 ./install-play.sh
 
-h3. Install the mysql connector for java
-
-p. To establish connection to the database from a Java application, find out the applicable version of the mysql connector for the installed versions of java and mariadb. For a standard installation of mariadb and java installed as above on a SLES 15.6 server, the version is mysql-connector-j-9.0.0.jar.
-
-p. Download the connector here : "mysql-connector-j-9.0.0.tar.gz":https://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-j-9.0.0.tar.gz
-
-p. For connection of fedora to the database, copy the connector into this directory:
-
-bc.. /opt/toscience/fedora/tomcat/webapps/fedora/WEB-INF/lib/mysql-connector-j-9.0.0.jar .
-
-p. To connect the other Java applications to the database, install the connector in the appropriate places.
-
-
 h2. Configure components
 
 p. Create local resource dirs
@@ -81,6 +68,18 @@ p. Run a second copy script as super user
 
 bc.. sudo su
 ./sudo-copy-config.sh
+
+h3. Install the mysql connector for java
+
+p. To establish connection to the database from a Java application, find out the applicable version of the mysql connector for the installed versions of java and mariadb. For a standard installation of mariadb and java installed as above on a SLES 15.6 server, the version is mysql-connector-j-9.0.0.jar.
+
+p. Download the connector here : "mysql-connector-j-9.0.0.tar.gz":https://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-j-9.0.0.tar.gz
+
+p. For connection of fedora to the database, copy the connector into this directory:
+
+bc.. /opt/toscience/fedora/tomcat/webapps/fedora/WEB-INF/lib/mysql-connector-j-9.0.0.jar .
+
+p. To connect the other Java applications to the database, install the connector in the appropriate places.
 
 bc.. cd /opt/toscience/conf
 ln -s /opt/toscience/git/to.science.install/variables.conf
