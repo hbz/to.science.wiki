@@ -77,7 +77,10 @@ p. Download the connector here : "mysql-connector-j-9.0.0.tar.gz":https://dev.my
 
 p. For connection of fedora to the database, copy the connector into this directory:
 
-bc.. /opt/toscience/fedora/tomcat/webapps/fedora/WEB-INF/lib/mysql-connector-j-9.0.0.jar .
+bc.. systemctl start fedora.service
+cd /opt/toscience/fedora/tomcat/webapps/fedora/WEB-INF/lib/
+cp /tmp/mysql-connector-j-9.0.0.jar mysql-connector-j-9.0.0.jar .
+rm mysql-connector-java-5.1.20.jar
 
 p. To connect the other Java applications to the database, install the connector in the appropriate places.
 
