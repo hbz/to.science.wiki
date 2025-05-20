@@ -27,15 +27,14 @@ p. java11-openjdk has been installed by default.                                
 
 Install Java 8 with zypper, this will install the official SuSE package:
 
-bc.. zypper search-packages -s jdk
-Following packages were found in following modules:
-java-1_8_0-openjdk            Legacy Module (sle-module-legacy/15.3/x86_64)          SUSEConnect --product sle-module-legacy/15.3/x86_64
-java-1_8_0-openjdk-demo       Legacy Module (sle-module-legacy/15.3/x86_64)          SUSEConnect --product sle-module-legacy/15.3/x86_64
-java-1_8_0-openjdk-devel      Legacy Module (sle-module-legacy/15.3/x86_64)          SUSEConnect --product sle-module-legacy/15.3/x86_64
-java-1_8_0-openjdk-headless   Legacy Module (sle-module-legacy/15.3/x86_64)          SUSEConnect --product sle-module-legacy/15.      
+bc.. zypper search-packages -s jdk | grep java-1_8_0
+java-1_8_0-openjdk-1.8.0.412-150000.3.91.1.x86_64                     sle-module-legacy/15.6/x86_64                                      SUSEConnect --product sle-module-legacy/15.6/x86_64
+java-1_8_0-openjdk-demo-1.8.0.412-150000.3.91.1.x86_64                sle-module-legacy/15.6/x86_64                                      SUSEConnect --product sle-module-legacy/15.6/x86_64
+java-1_8_0-openjdk-devel-1.8.0.412-150000.3.91.1.x86_64               sle-module-legacy/15.6/x86_64                                      SUSEConnect --product sle-module-legacy/15.6/x86_64.
 
-SUSEConnect --product sle-module-legacy/15.3/x86_64
-  Successfully registered system
+SUSEConnect --product sle-module-legacy/15.6/x86_64
+This system is managed by SUSE Manager / Uyuni, do not use SUSEconnect.
+
 zypper install java-1_8_0-openjdk-devel
 
 OR, if you can't use SUSEConnect, activate sle-module-legacy-release 15.5 in YaST2 - Package Manager.
