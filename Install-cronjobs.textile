@@ -29,7 +29,7 @@ p. The scripts need additional software components to run.
 h3. Install parallel
 
 This is needed to run several update scripts, including indexAll.sh, lobidifyAll.sh and updateAll.sh .
-Create a new software repository in YaST2 with the URL https://download.opensuse.org/repositories/home:/tange/SLE_15_SP1_Backports  as "tange's Home Project". Install "parallel - a command line tool to execute jobs in parallel" with YaST2.
+Create a new software repository in YaST2 with the URL https://download.opensuse.org/repositories/home:/tange/15.4  as "tange's Home Project". Install "parallel - a command line tool to execute jobs in parallel" with YaST2.
 
 h3. Install additional Perl modules
 
