@@ -223,7 +223,7 @@ bc.. curl -utoscience-admin:$ADMIN_PASSWORD -F"data=@$HOME/git/to.science.instal
 
 p. Upload example metadata
 
-bc.. curl -i -utoscience-admin:$ADMIN_PASSWORD -XPUT http://localhost:9000/resource/$NAMESPACE:1234/metadata --data-binary '@$HOME/git/to.science.install/test.ntriple' -H "Content-Type:text/plain;charset=utf-8";echo
+bc.. curl -i -utoscience-admin:$ADMIN_PASSWORD -XPUT http://localhost:9000/resource/$NAMESPACE:1234/uploadUpdateMetadata -F"data=@$HOME/git/to.science.install/test.json;type=application/json;charset=utf-8"; echo
 
 p. All three curls should should have been responded by an HTTP 200 OK.
    Login in to fedora tomcat in your browser: 
