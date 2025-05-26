@@ -211,6 +211,8 @@ bc.. ./run-integration-tests.sh
 
 h2. Manual tests
 
+bc.. source ~/conf/variables.conf
+
 p. Create an object
 
 bc.. curl -i -utoscience-admin:$ADMIN_PASSWORD -XPUT localhost:9000/resource/$NAMESPACE:1234 -d'{"contentType":"monograph","accessScheme":"public"}' -H'content-type:application/json'
