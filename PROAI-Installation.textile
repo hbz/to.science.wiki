@@ -55,7 +55,7 @@ bc.. localhost:8080/manager/html/stop?path=/dnb-urn
 
 h2. Clean up
 
-bc.. mysql -u root -p
+bc.. mysql -u root -p$MYSQL_PASSWORD
 DROP DATABASE oaipmh;
 CREATE DATABASE oaipmh
 
