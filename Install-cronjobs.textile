@@ -57,7 +57,7 @@ ctrl^D  # become toscience again
 cd ~/bin
 backup-db.sh --init
 source variables.conf
-curl -XPUT $ELASTICSEARCH/_snapshot/my_backup -d'{"type":"fs","settings":{"compress":true,"location":"/opt/toscience/backup/elasticsearch"}}}'
+curl -XPUT http://localhost:9200/_snapshot/my_backup -d'{"type":"fs","settings":{"compress":true,"location":"/opt/toscience/backup/elasticsearch"}}}'
 
 h3. Initilaite apache log depersonalization
 
