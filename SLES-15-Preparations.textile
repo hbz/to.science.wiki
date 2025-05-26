@@ -75,7 +75,7 @@ p. Install Apache Modules:
 
 bc.. 
  sudo a2enmod proxy proxy_mod proxy_http rewrite mod_access_compat proxy_http mpm_event http2 proxy_fcgi setenvif
- sudo a2enmod headers
+ sudo a2enmod headers rewrite
  systemctl start apache2.service
  # tail -99f /var/log/apache2/access_log
  sudo  chkconfig -a apache2   #  to start apache2 already while system reboot
