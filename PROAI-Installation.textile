@@ -2,7 +2,7 @@ h1. Install OAI-PMH
 
 h3. Create Database
 
-bc.. mysql -u root -p
+bc.. mysql -u root -p$MYSQL_PASSWORD
 CREATE DATABASE oaipmh;
 CREATE USER 'oaipmh'@'localhost' IDENTIFIED BY '$MYSQL_OAI_PASSWORD';
 SET PASSWORD FOR 'oaipmh'@'localhost' = PASSWORD('$MYSQL_OAI_PASSWORD');
