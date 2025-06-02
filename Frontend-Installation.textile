@@ -21,8 +21,8 @@ chmod a+w ~/drupal/sites/default/settings.php
 
 bc.. mysql -u root -p
 CREATE DATABASE drupal;
-CREATE USER drupal IDENTIFIED BY 'admin'; # Choose a safer password
-GRANT ALL ON drupal.* TO 'drupal'@'localhost' IDENTIFIED BY 'admin';
+CREATE USER drupal IDENTIFIED BY '$DRUPAL_PASSWORD';
+GRANT ALL ON drupal.* TO 'drupal'@'localhost' IDENTIFIED BY '$DRUPAL_PASSWORD';
 FLUSH PRIVILEGES;
 
 p. Replace in Line 7 of /opt/toscience/drupal/.htaccess 
