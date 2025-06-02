@@ -63,8 +63,8 @@ In order to upload files from Drupal do
 
 bc.. mkdir ~/drupal/sites/default/files
 sudo su; chown wwwrun:wwwrun /opt/toscience/drupal/sites/default/files/
-mkdir ~/drupal/sites/default/files/languages
-chown wwwrun:wwwrun ~/drupal/sites/default/files/languages 
+mkdir /opt/toscience/drupal/sites/default/files/languages
+chown wwwrun:wwwrun /opt/toscience/drupal/sites/default/files/languages 
 
 p. Create a private file system path
 
