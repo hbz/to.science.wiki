@@ -193,6 +193,15 @@ systemctl daemon-reload
 
 p. The Frontend services apache2 and php56-fpm will only start up after the frontend has been installed. The is described in "Frontend Installation":https://github.com/hbz/to.science/wiki/Frontend-Installation .
 
+h2. Copy static html pages
+
+Copy static html pages to /opt/toscience/var/html so that it looks like this:
+
+bc.. cd ~/var/html> ls *
+Identify.xml
+static:
+build  locale  stylesheets
+
 h2. *Ready ?!*
 
 p. Navigate to http://localhost:9000 
