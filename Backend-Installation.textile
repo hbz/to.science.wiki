@@ -43,7 +43,7 @@ h2. Configure components
 p. Create local resource dirs
 
 bc.. sudo su
-mkdir -p /etc/toscience/{api,labels,forms,skos-lookup}
+mkdir -p /etc/toscience/{api,labels,forms,skos-lookup,heritrix}
 chown toscience:users -R /etc/toscience
 
 p. Download resources for you project to the /etc/toscience/resources folder. For example, for the hbz edoweb projekt,
