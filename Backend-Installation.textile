@@ -98,7 +98,7 @@ p. If you employ forms that use skos-lookup autocompletion, install skos-lookup
 
 bc.. ./install-skos-lookup.sh
 
-h2. Create Users
+h2. Create Database Users
 
 p. Create Users with usernames and passwords as you have defined in to.science.install/variables.conf :
 
