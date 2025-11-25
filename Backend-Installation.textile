@@ -17,7 +17,7 @@ cp variables.conf.tmpl variables.conf
 
 h2. Edit 
 
-p. Edit variables.conf as you need. The defaults are for an installation on localhost.
+p. Edit variables.conf as you need. The defaults are for an installation on localhost. For deployment on a production server the default password *has to be changed*!
 
 h2. Configure global settings
 
