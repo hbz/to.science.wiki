@@ -65,11 +65,14 @@ p. Create dir for apachelogs backup (for depersonalization)
 
 bc.. mkdir ~/apachelog.bck
 
-p. Add user toscience and user root to group adm. Alternatively, just add user toscience to group root.
-Make /var/log/apache2 writeable for group adm:
+p. Add user toscience and user root to group adm. Alternatively, if you don't have a group adm or don't want to use it, just add user toscience to group root.
+Make /var/log/apache2 writeable for group adm (only needed if a group adm is being used):
 
 bc.. chown root:adm /var/log/apache2
-chmod 770 /var/log/apache2
+
+p. Make log directory writeable to user and group:
+
+bc.. chmod 770 /var/log/apache2
 ls -ld /var/log/apache2
 drwxrwx--- 2 root adm 53248 Sep 17 16:21 /var/log/apache2
 
