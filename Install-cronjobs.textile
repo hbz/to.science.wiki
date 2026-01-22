@@ -89,8 +89,8 @@ bc.. # m h  dom mon dow   command
 45 5 * * * /opt/toscience/bin/turnOffOaiPmhPolling.sh
 # Anonymize local apache logs
 0 1 * * * /opt/toscience/bin/depersonalize-apache-logs.sh > /dev/null
-# Load apache logs of the previous day into the local piwik instance
-0 2 * * * /opt/toscience/bin/import-logfiles.sh > /dev/null
+# Load apache logs of the previous day from /var/log/apache2.prod into the local piwik instance
+#0 2 * * * /opt/toscience/bin/import-logfiles.sh > /dev/null
 # Run Edoweb Webgathering
 0 20 * * * /opt/toscience/bin/runGatherer.sh >> /opt/toscience/logs/runGatherer.log
 # Evaluate the latest Webgatherer run
