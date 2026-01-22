@@ -87,6 +87,10 @@ bc.. # m h  dom mon dow   command
 0 5 * * 6 /opt/toscience/bin/updateAll.sh > /dev/null
 30 22 * * * /opt/toscience/bin/turnOnOaiPmhPolling.sh
 45 5 * * * /opt/toscience/bin/turnOffOaiPmhPolling.sh
+30 * * * * /opt/toscience/bin/oaipoll log >> /opt/toscience/logs/oaipolling.log
+05 7 * * * /opt/toscience/bin/register_urn.sh control  >> /opt/toscience/logs/control_urn_vergabe.log
+1 1 * * * /opt/toscience/bin/register_urn.sh katalog >> /opt/toscience/logs/katalog_update.log
+1 0 * * * /opt/toscience/bin/register_urn.sh register >> /opt/toscience/logs/register_urn.log
 # Anonymize local apache logs
 0 1 * * * /opt/toscience/bin/depersonalize-apache-logs.sh > /dev/null
 # Load apache logs of the previous day from /var/log/apache2.prod into the local piwik instance
