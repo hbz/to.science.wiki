@@ -59,13 +59,13 @@ backup-db.sh --init
 source variables.conf
 curl -XPUT http://localhost:9200/_snapshot/my_backup -d'{"type":"fs","settings":{"compress":true,"location":"/opt/toscience/backup/elasticsearch"}}}'
 
-h3. Initilaite apache log depersonalization
+h3. Initilaize apache log depersonalization
 
 p. Create dir for apachelogs backup (for depersonalization)
 
 bc.. mkdir ~/apachelog.bck
 
-p. Add user toscience and user root to group adm. 
+p. Add user toscience and user root to group adm. Alternatively, just add user toscience to group root.
 Make /var/log/apache2 writeable for group adm:
 
 bc.. chown root:adm /var/log/apache2
